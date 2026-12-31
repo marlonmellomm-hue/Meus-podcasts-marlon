@@ -1,39 +1,2250 @@
 [
-  {
-    "id": "documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29",
-    "title": "Documento do BRICS explicado ponto a ponto — atualizado em 29/12",
-    "lang": "pt",
-    "version": "atualizado-29dez",
-    "cover": "capas/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.webp.b64.txt",
-    "duration_sec": 3531,
-    "mb": 10.1,
-    "audio_parts": [
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part00.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part01.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part02.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part03.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part04.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part05.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part06.txt",
-      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part07.txt"
-    ]
-  },
-  {
-    "id": "episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29",
-    "title": "El documento del BRICS explicado punto por punto en español colombiano — actualizado el 29/12",
-    "lang": "es",
-    "version": "atualizado-29dez",
-    "cover": "capas/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.webp.b64.txt",
-    "duration_sec": 3215,
-    "mb": 9.2,
-    "audio_parts": [
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part00.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part01.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part02.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part03.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part04.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part05.txt",
-      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part06.txt"
-    ]
-  }
+ {
+  "id": "analisis-frio-y-ruta-al-exito-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Análisis frío y ruta al éxito en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/analisis-frio-y-ruta-al-exito-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/analisis-frio-y-ruta-al-exito-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3129,
+  "mb": 17.9,
+  "description": "Santiago y Prin hacen el análisis frío de la carrera de Marlon con la nueva visión del 30 de diciembre: sistematizar, estandarizar y documentar procesos e indicadores, estandarizando el registro y nunca la curaduría. Con hechos corregidos de formación y vínculo, fortalezas y brechas, la hipótesis fría, los cinco movimientos de la CAT y autores de la tesis general, cierran con una ruta de noventa días hacia la coordinación con contrato formal desde R$ 3.500.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y nueva visión del 30/12"
+   },
+   {
+    "t": 385,
+    "label": "Hechos corregidos: formación y vínculo"
+   },
+   {
+    "t": 522,
+    "label": "Lectura del mercado y posicionamiento"
+   },
+   {
+    "t": 641,
+    "label": "Brechas que el mercado cobra"
+   },
+   {
+    "t": 827,
+    "label": "Hipótesis fría e hipótesis rival"
+   },
+   {
+    "t": 1014,
+    "label": "La CAT y los cinco movimientos"
+   },
+   {
+    "t": 1408,
+    "label": "Autores: Santos, Gonzalez y Lefebvre"
+   },
+   {
+    "t": 1733,
+    "label": "Ruta de noventa días"
+   },
+   {
+    "t": 2634,
+    "label": "Síntesis en treinta segundos y cierre"
+   }
+  ]
+ },
+ {
+  "id": "brics-festival-como-participar-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "BRICS Festival: como participar — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/brics-festival-como-participar-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/brics-festival-como-participar-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3286,
+  "mb": 18.8,
+  "description": "Guia de decisão para participar do seminário internacional do BRICS Festival, alinhado aos documentos finais da noite de 30 de dezembro, com a nova visão de sistematizar e documentar processos e indicadores sem padronizar a curadoria. O episódio passa pelo estado real — proposta ainda não enviada e campo único Bio and links no formulário —, pela hipótese fria, pelos cinco movimentos da CAT, pelos autores da versão BRICS e pelos casos Hip Hop Dellas e Samba Miudinho. Fecha com checklist de aprovação, perguntas da banca, indicadores e o preenchimento do formulário.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Estado real e nova visão"
+   },
+   {
+    "t": 279,
+    "label": "Formulário: campo Bio and links"
+   },
+   {
+    "t": 535,
+    "label": "Hipótese fria"
+   },
+   {
+    "t": 736,
+    "label": "Os cinco movimentos da CAT"
+   },
+   {
+    "t": 1051,
+    "label": "Autores da versão BRICS"
+   },
+   {
+    "t": 1653,
+    "label": "Casos: Hip Hop Dellas e Samba Miudinho"
+   },
+   {
+    "t": 1909,
+    "label": "Checklist de aprovação e banca"
+   },
+   {
+    "t": 2329,
+    "label": "Matriz de indicadores"
+   },
+   {
+    "t": 2852,
+    "label": "Preenchimento, envio e cenários"
+   }
+  ]
+ },
+ {
+  "id": "brics-festival-en-espanol-colombiano-como-participar-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "BRICS Festival en español colombiano: cómo participar — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/brics-festival-en-espanol-colombiano-como-participar-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/brics-festival-en-espanol-colombiano-como-participar-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3359,
+  "mb": 19.2,
+  "description": "Santiago y Prin explican cómo participar en el BRICS Festival con los documentos finales del 30 de diciembre y la nueva visión de sistematizar procesos e indicadores sin estandarizar la curaduría, practicando español colombiano con traducción clara. Recorren el estado real —propuesta aún no enviada, plazo y campo único Bio and links—, la hipótesis fría, los cinco movimientos, los autores de la versión BRICS y los casos con crédito correcto. Terminan entrenando la defensa, la presentación personal y las frases para evaluadores.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y nueva visión"
+   },
+   {
+    "t": 175,
+    "label": "Estado real, plazo y formulario"
+   },
+   {
+    "t": 323,
+    "label": "Hipótesis fría y cinco movimientos"
+   },
+   {
+    "t": 439,
+    "label": "Autores de la versión BRICS"
+   },
+   {
+    "t": 780,
+    "label": "Casos e infraestructura comunitaria"
+   },
+   {
+    "t": 1041,
+    "label": "Convocatoria, resumen y artículo"
+   },
+   {
+    "t": 1333,
+    "label": "Preguntas difíciles de la banca"
+   },
+   {
+    "t": 1585,
+    "label": "Cada movimiento con ejemplo"
+   },
+   {
+    "t": 2045,
+    "label": "Presentación personal y territorio"
+   },
+   {
+    "t": 2821,
+    "label": "Cierre del entrenamiento"
+   }
+  ]
+ },
+ {
+  "id": "casa-kolacho-a-parede-que-virou-escola-e-trabalho-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Casa Kolacho: a parede que virou escola e trabalho — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/casa-kolacho-a-parede-que-virou-escola-e-trabalho-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/casa-kolacho-a-parede-que-virou-escola-e-trabalho-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3353,
+  "mb": 19.2,
+  "description": "A história da Casa Kolacho, na Comuna 13 de Medellín — do grafite como memória ao Graffitour, à escola de hip hop e às fontes de trabalho — relida na atualização de 30 de dezembro com a nova visão CAT: escuta, registro, indicadores e proposta financiável rumo ao fomento contínuo. O episódio aplica a hipótese fria e os cinco movimentos sem forçar encaixe, contextualiza os autores da tese geral e prepara o que Marlon pode oferecer em troca, sem presumir aceite. A viagem segue como plano, e a pergunta que fica é quem decide, quem recebe e o que volta ao território.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Nova visão de 30/12"
+   },
+   {
+    "t": 218,
+    "label": "História: Comuna 13 e Kolacho"
+   },
+   {
+    "t": 305,
+    "label": "Escola, galeria e economia criativa"
+   },
+   {
+    "t": 452,
+    "label": "Quatro elementos e território"
+   },
+   {
+    "t": 653,
+    "label": "Hipótese fria"
+   },
+   {
+    "t": 872,
+    "label": "Autores da tese geral"
+   },
+   {
+    "t": 1401,
+    "label": "A Casa pelos cinco movimentos"
+   },
+   {
+    "t": 1667,
+    "label": "O que oferecer em troca"
+   },
+   {
+    "t": 1948,
+    "label": "Preparação prática da visita"
+   },
+   {
+    "t": 2951,
+    "label": "Graffitour, escola e operação"
+   }
+  ]
+ },
+ {
+  "id": "casa-kolacho-en-espanol-colombiano-la-pared-que-se-volvio-escuela-y-trabajo-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Casa Kolacho en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/casa-kolacho-en-espanol-colombiano-la-pared-que-se-volvio-escuela-y-trabajo-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/casa-kolacho-en-espanol-colombiano-la-pared-que-se-volvio-escuela-y-trabajo-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3394,
+  "mb": 19.5,
+  "description": "Santiago y Prin cuentan la Casa Kolacho de la Comuna 13 de Medellín —la pared que guarda la memoria, el Graffitour, la escuela y el trabajo autogestionado— en español colombiano con traducción clara. La versión del 30 de diciembre incorpora la nueva visión: escucha, registro, indicadores, propuesta financiable y fomento continuo, y lee la Casa con los cinco movimientos y la hipótesis fría sin forzar el encaje. Cierra con autores de la tesis general, frases útiles para el intercambio posible, indicadores y el próximo paso, con el viaje aún como plan.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y nueva visión"
+   },
+   {
+    "t": 459,
+    "label": "Historia de la Comuna 13"
+   },
+   {
+    "t": 638,
+    "label": "Escuela, trabajo y autogestión"
+   },
+   {
+    "t": 866,
+    "label": "Cinco movimientos del protocolo"
+   },
+   {
+    "t": 1144,
+    "label": "La Casa leída por los movimientos"
+   },
+   {
+    "t": 1409,
+    "label": "Hipótesis fría y autonomía"
+   },
+   {
+    "t": 1626,
+    "label": "Autores: Lefebvre, Hall y Escobar"
+   },
+   {
+    "t": 2060,
+    "label": "Intercambio posible y frases útiles"
+   },
+   {
+    "t": 2441,
+    "label": "Indicadores y gobernanza"
+   },
+   {
+    "t": 3278,
+    "label": "Comprobación y próximo paso"
+   }
+  ]
+ },
+ {
+  "id": "documento-do-brics-explicado-ponto-a-ponto-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Documento do BRICS explicado ponto a ponto — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3666,
+  "mb": 21.0,
+  "description": "O documento do BRICS explicado ponto a ponto na versão refeita na noite de 30 de dezembro: título novo, hipótese fria e falsificável, CAT como protocolo em sistematização e fomento contínuo à infraestrutura cultural comunitária, com a nova visão de padronizar registro e indicadores, nunca a curadoria. O episódio percorre resumo de 469 palavras, problema, referencial, os cinco autores da versão BRICS, método, casos e imagens, separando fato, lacuna e limite. Fecha com perguntas difíceis da banca e o apêndice prático do campo único Bio and links, sem nada preenchido ou enviado.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Nova visão e estado do envio"
+   },
+   {
+    "t": 235,
+    "label": "Título, autoria e resumo"
+   },
+   {
+    "t": 752,
+    "label": "O problema e o referencial"
+   },
+   {
+    "t": 979,
+    "label": "Hipótese fria falsificável"
+   },
+   {
+    "t": 1214,
+    "label": "Autores da versão BRICS"
+   },
+   {
+    "t": 1906,
+    "label": "Método e casos"
+   },
+   {
+    "t": 2302,
+    "label": "Imagens dos eventos"
+   },
+   {
+    "t": 2536,
+    "label": "Fomento como infraestrutura"
+   },
+   {
+    "t": 2933,
+    "label": "Perguntas difíceis da banca"
+   },
+   {
+    "t": 3482,
+    "label": "Apêndice prático de envio"
+   }
+  ]
+ },
+ {
+  "id": "episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "El documento del BRICS explicado punto por punto en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3359,
+  "mb": 19.3,
+  "description": "Santiago y Prin explican punto por punto el documento del Festival BRICS rehecho el 30 de diciembre, con la nueva visión de sistematizar procesos e indicadores sin estandarizar la curaduría y la CAT como protocolo en sistematización. Recorren la hipótesis fría y su rival, los cinco autores de la versión BRICS con cita y función, el método en cinco movimientos, los casos con hechos y lagunas separados y el campo único Bio and links. Cierran con glosario, errores de envío a evitar y cómo estudiar el documento, todavía sin enviar.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Nueva visión y estado real"
+   },
+   {
+    "t": 349,
+    "label": "Hipótesis fría e hipótesis rival"
+   },
+   {
+    "t": 541,
+    "label": "Cinco autores del BRICS"
+   },
+   {
+    "t": 917,
+    "label": "Método, casos e indicadores"
+   },
+   {
+    "t": 1189,
+    "label": "Formulario Bio and links y defensa"
+   },
+   {
+    "t": 1740,
+    "label": "Lectura del resumen y números"
+   },
+   {
+    "t": 2090,
+    "label": "Glosario y errores de envío"
+   },
+   {
+    "t": 2573,
+    "label": "Herramienta, estudio y contingencia"
+   },
+   {
+    "t": 2989,
+    "label": "Cómo estudiar y cierre"
+   }
+  ]
+ },
+ {
+  "id": "episodio-9-en-espanol-colombiano-trayectoria-objetivos-y-cat-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Trayectoria, objetivos y CAT en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/episodio-9-en-espanol-colombiano-trayectoria-objetivos-y-cat-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/episodio-9-en-espanol-colombiano-trayectoria-objetivos-y-cat-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3324,
+  "mb": 19.1,
+  "description": "Santiago y Prin recorren la trayectoria, los objetivos y la cartografía afectiva territorial de Marlon con los documentos del 30 de diciembre y la nueva visión: estandarizar el registro, nunca la curaduría. Con hechos y fechas —formación en tres niveles, red socioasistencial por organizaciones asociadas y proyectos con el crédito correcto—, presentan el problema del fomento puntual, la hipótesis fría y su rival, los autores de la tesis general y los cinco movimientos. Cierran con lagunas declaradas, la herramienta CAT, objetivos con condición y práctica de español para situaciones reales.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Nueva visión del 30/12"
+   },
+   {
+    "t": 190,
+    "label": "Trayectoria y formación"
+   },
+   {
+    "t": 335,
+    "label": "Proyectos con crédito correcto"
+   },
+   {
+    "t": 536,
+    "label": "Problema e infraestructura comunitaria"
+   },
+   {
+    "t": 678,
+    "label": "Hipótesis fría e hipótesis rival"
+   },
+   {
+    "t": 953,
+    "label": "Autores de la tesis general"
+   },
+   {
+    "t": 1389,
+    "label": "Los cinco movimientos"
+   },
+   {
+    "t": 1665,
+    "label": "Lagunas, herramienta y objetivos"
+   },
+   {
+    "t": 2234,
+    "label": "Plan de estudio y carrera"
+   },
+   {
+    "t": 3092,
+    "label": "Repaso final"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-analise-fria-e-roteiro-ao-sucesso-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Marlon Melo: análise fria e roteiro ao sucesso — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-analise-fria-e-roteiro-ao-sucesso-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-analise-fria-e-roteiro-ao-sucesso-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3475,
+  "mb": 19.9,
+  "description": "Análise fria da carreira de Marlon atualizada em 30 de dezembro, com correções factuais ditas em voz alta e a nova formulação de sistematizar processos e indicadores sem padronizar a curadoria do território. O episódio separa onde ele está, seu ativo raro, os gargalos — como o Excel intermediário — e o posicionamento em coordenação de projetos sociais e culturais, só CLT a partir de R$ 3.500. A hipótese fria, os cinco movimentos e os autores da tese geral entram como produto coordenável, seguidos de roteiro, treino de entrevista e próximos passos executáveis.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Correções e nova visão"
+   },
+   {
+    "t": 240,
+    "label": "Onde você está de verdade"
+   },
+   {
+    "t": 503,
+    "label": "Gargalos"
+   },
+   {
+    "t": 626,
+    "label": "Posicionamento e roteiro"
+   },
+   {
+    "t": 1192,
+    "label": "Hipótese fria e cinco movimentos"
+   },
+   {
+    "t": 1411,
+    "label": "Autores da tese geral"
+   },
+   {
+    "t": 1884,
+    "label": "Leitura de mercado atualizada"
+   },
+   {
+    "t": 2148,
+    "label": "Treino de entrevista"
+   },
+   {
+    "t": 2721,
+    "label": "Salário, rotina e setores"
+   },
+   {
+    "t": 3183,
+    "label": "Sequência completa e próximo passo"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-orientacao-academica-e-profissional-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Marlon Melo: orientação acadêmica e profissional — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-orientacao-academica-e-profissional-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-orientacao-academica-e-profissional-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3284,
+  "mb": 18.8,
+  "description": "Conversa de orientação acadêmica e profissional atualizada em 30 de dezembro, com a nova visão CAT — escuta, registro, indicadores, proposta financiável e fomento contínuo — aplicada à defesa, aos editais e à transição de carreira. A partir do retrato honesto de formação, vínculo por organizações parceiras e casos com crédito certo, o episódio trabalha hipótese fria, autores da tese geral, cinco movimentos, lacunas treináveis e plano de noventa dias. Fecha com LinkedIn, correções pendentes, estudo orientado, síndrome de impostor tratada com prova e checklist, sem largar o vínculo atual sem proposta firme.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura e nova visão"
+   },
+   {
+    "t": 187,
+    "label": "Retrato honesto e vínculo"
+   },
+   {
+    "t": 384,
+    "label": "Hipótese fria e autores"
+   },
+   {
+    "t": 761,
+    "label": "Cinco movimentos e formação"
+   },
+   {
+    "t": 989,
+    "label": "Diagnóstico e posicionamento"
+   },
+   {
+    "t": 1169,
+    "label": "Lacunas e plano de noventa dias"
+   },
+   {
+    "t": 1425,
+    "label": "LinkedIn e correções pendentes"
+   },
+   {
+    "t": 1766,
+    "label": "Estudo orientado"
+   },
+   {
+    "t": 2056,
+    "label": "Síndrome de impostor e checklist"
+   },
+   {
+    "t": 2837,
+    "label": "Aprofundamento da semana"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-roteiro-final-para-medellin-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Marlon Melo: roteiro final para Medellín — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-roteiro-final-para-medellin-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-roteiro-final-para-medellin-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3639,
+  "mb": 20.8,
+  "description": "Roteiro para Medellín atualizado em 30 de dezembro, com dois cenários abertos e nenhum fechado — dez dias numa cidade ou cinco em Cali e cinco em Medellín, dependendo de apoio educacional confirmado — e o diário de campo pelos cinco movimentos da CAT como instrumento de pesquisa. O episódio trata de empréstimo e orçamento com tetos, checklist de documentos, seguro, câmbio e espanhol, cuidados durante a viagem e consentimento para fotos e entrevistas. Fecha com a volta: dossiê, prestação de contas, devolutiva no território e a hipótese fria aplicada também ao roteiro.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Cenários de dez dias e nova visão"
+   },
+   {
+    "t": 226,
+    "label": "Empréstimo e orçamento"
+   },
+   {
+    "t": 608,
+    "label": "Apoio educacional e Casa Kolacho"
+   },
+   {
+    "t": 859,
+    "label": "Checklist antes de ir"
+   },
+   {
+    "t": 1310,
+    "label": "Durante a viagem"
+   },
+   {
+    "t": 1444,
+    "label": "Diário de campo e consentimento"
+   },
+   {
+    "t": 1769,
+    "label": "Volta: dossiê e prestação de contas"
+   },
+   {
+    "t": 2195,
+    "label": "Calendário de preparação"
+   },
+   {
+    "t": 2726,
+    "label": "Hipótese, movimentos e autores no campo"
+   },
+   {
+    "t": 3447,
+    "label": "Diário pelos movimentos e cenários"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-trajetoria-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Marlon Melo: trajetória — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-trajetoria-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-trajetoria-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3394,
+  "mb": 19.5,
+  "description": "A trajetória de Marlon Melo desde o Quilombo do Camorim, em Jacarepaguá: formação em Administração em três níveis, rede socioassistencial, Escambo Cultural, Samba Miudinho e o Hip Hop Dellas idealizado por Cruella. A versão refeita em 30/12 apresenta a nova visão da CAT — sistematizar, padronizar e documentar processos com indicadores para buscar financiamento contínuo, sem padronizar curadoria nem prioridade do território.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura: trajetória no território"
+   },
+   {
+    "t": 56,
+    "label": "Nova visão da CAT de 30/12"
+   },
+   {
+    "t": 176,
+    "label": "Quilombo do Camorim e o olhar"
+   },
+   {
+    "t": 425,
+    "label": "Cinco autores da tese geral"
+   },
+   {
+    "t": 1024,
+    "label": "Formação em camadas"
+   },
+   {
+    "t": 1251,
+    "label": "Rede socioassistencial"
+   },
+   {
+    "t": 1449,
+    "label": "Escambo Cultural e Samba Miudinho"
+   },
+   {
+    "t": 1678,
+    "label": "Hip Hop Dellas e Cruella"
+   },
+   {
+    "t": 1908,
+    "label": "Captação local e validação"
+   },
+   {
+    "t": 2502,
+    "label": "Síntese: escuta, mapa e contas"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-trajetoria-objetivos-e-cat-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Marlon Melo: trajetória, objetivos e CAT — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-trajetoria-objetivos-e-cat-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-trajetoria-objetivos-e-cat-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3800,
+  "mb": 21.8,
+  "description": "Trajetória, objetivos e CAT na versão de 30/12: origem no Quilombo do Camorim, Administração em três níveis, rede socioassistencial, Samba Miudinho e Hip Hop Dellas com mérito de Cruella. O episódio detalha a hipótese fria, os cinco movimentos, os indicadores e os objetivos próximos — transição CLT, BRICS, Colômbia como plano e mestrado futuro — com plano imediato e orientação sem massagem de ego.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura e ponto de partida"
+   },
+   {
+    "t": 111,
+    "label": "Nova visão de 30/12"
+   },
+   {
+    "t": 210,
+    "label": "Formação em três níveis"
+   },
+   {
+    "t": 518,
+    "label": "Escambo Cultural"
+   },
+   {
+    "t": 650,
+    "label": "Hip Hop Dellas"
+   },
+   {
+    "t": 1027,
+    "label": "Fomento e hipótese fria"
+   },
+   {
+    "t": 1255,
+    "label": "Cinco movimentos da CAT"
+   },
+   {
+    "t": 1795,
+    "label": "Indicadores mínimos"
+   },
+   {
+    "t": 2156,
+    "label": "Objetivos próximos"
+   },
+   {
+    "t": 3113,
+    "label": "Plano imediato"
+   }
+  ]
+ },
+ {
+  "id": "marlon-melo-trayectoria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Marlon Melo: trayectoria en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/marlon-melo-trayectoria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/marlon-melo-trayectoria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3409,
+  "mb": 19.6,
+  "description": "Santiago cuenta en español colombiano, con traducción de Prin, la trayectoria de Marlon Melo: origen en el Quilombo do Camorim, Administración en tres niveles, trabajo en la red socioasistencial, Hip Hop Dellas idealizado por Cruella y Samba Miudinho. La actualización del 30/12 suma la nueva visión de la CAT, la hipótesis fría y práctica de presentación, con las trabas de fidelidad sobre el plan de Colombia.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y actualización"
+   },
+   {
+    "t": 86,
+    "label": "Nueva visión del 30/12"
+   },
+   {
+    "t": 307,
+    "label": "Origen: Quilombo do Camorim"
+   },
+   {
+    "t": 416,
+    "label": "Formación en tres niveles"
+   },
+   {
+    "t": 656,
+    "label": "Hip Hop Dellas y Cruella"
+   },
+   {
+    "t": 1010,
+    "label": "Financiamiento puntual"
+   },
+   {
+    "t": 1324,
+    "label": "CAT: protocolo en sistematización"
+   },
+   {
+    "t": 1724,
+    "label": "Autores y citas"
+   },
+   {
+    "t": 2056,
+    "label": "Práctica de presentación"
+   },
+   {
+    "t": 3262,
+    "label": "Trabas de fidelidad"
+   }
+  ]
+ },
+ {
+  "id": "orientacion-academica-y-profesional-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Orientación académica y profesional en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/orientacion-academica-y-profesional-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/orientacion-academica-y-profesional-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3263,
+  "mb": 18.7,
+  "description": "Orientación académica y profesional en español colombiano, con traducción de Prin y sin elogios vacíos: diagnóstico con pruebas y brechas, criterio CLT desde R$ 3.500 y maestría en la UERJ por fases, con beca solo tras selección y matrícula. La corrección del 30/12 aplica la nueva visión de la CAT — registro e indicadores estandarizados, nunca curaduría — a la carrera y al estudio.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura"
+   },
+   {
+    "t": 93,
+    "label": "Corrección central del 30/12"
+   },
+   {
+    "t": 476,
+    "label": "Diagnóstico frío"
+   },
+   {
+    "t": 672,
+    "label": "Criterio CLT y piso"
+   },
+   {
+    "t": 728,
+    "label": "Maestría en la UERJ por fases"
+   },
+   {
+    "t": 899,
+    "label": "Financiamiento e hipótesis fría"
+   },
+   {
+    "t": 1215,
+    "label": "CAT y cinco movimientos"
+   },
+   {
+    "t": 1896,
+    "label": "Riesgos"
+   },
+   {
+    "t": 2021,
+    "label": "Estudio semanal ejecutable"
+   },
+   {
+    "t": 3117,
+    "label": "Trabas de fidelidad"
+   }
+  ]
+ },
+ {
+  "id": "portafolio-medellin-dosier-uerj-y-brics-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Portafolio, Medellín, dosier, UERJ y BRICS en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/portafolio-medellin-dosier-uerj-y-brics-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/portafolio-medellin-dosier-uerj-y-brics-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3261,
+  "mb": 18.7,
+  "description": "Episodio puente en español colombiano, con traducción de Prin, sobre cuatro frentes en orden: el portafolio como prueba, la propuesta al BRICS Festival con plazo el 31/12, el dosier de Medellín si el viaje ocurre y la beca de la UERJ después de la matrícula. La novedad del 30/12 — sistematizar procesos con indicadores buscando financiamiento continuo — hila las cuatro frentes sin mezclar plazos ni autores.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura"
+   },
+   {
+    "t": 100,
+    "label": "Novedad del 30/12"
+   },
+   {
+    "t": 470,
+    "label": "El portafolio como prueba"
+   },
+   {
+    "t": 534,
+    "label": "BRICS: plazo del 31/12"
+   },
+   {
+    "t": 748,
+    "label": "Dosier de Medellín"
+   },
+   {
+    "t": 803,
+    "label": "Beca después de la matrícula"
+   },
+   {
+    "t": 859,
+    "label": "Hipótesis fría"
+   },
+   {
+    "t": 1078,
+    "label": "Cinco movimientos"
+   },
+   {
+    "t": 1365,
+    "label": "Autores por frente"
+   },
+   {
+    "t": 2298,
+    "label": "Indicadores"
+   }
+  ]
+ },
+ {
+  "id": "portfolio-medellin-dossie-uerj-e-brics-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Portfólio, Medellín, dossiê, UERJ e BRICS — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/portfolio-medellin-dossie-uerj-e-brics-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/portfolio-medellin-dossie-uerj-e-brics-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3401,
+  "mb": 19.5,
+  "description": "Episódio-ponte atualizado em 30/12 ligando quatro frentes sem misturar prazos: portfólio aprovado como base de prova, BRICS Festival com prazo em 31/12, Colômbia como plano com dossiê se a viagem acontecer e UERJ com bolsa só após seleção e matrícula. A nova visão da CAT, a hipótese fria, os cinco movimentos e os autores separados por frente amarram o mapa de prazos e dependências.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura: quatro frentes"
+   },
+   {
+    "t": 75,
+    "label": "Portfólio: base de prova"
+   },
+   {
+    "t": 318,
+    "label": "BRICS: prazo e estado"
+   },
+   {
+    "t": 401,
+    "label": "Colômbia como plano"
+   },
+   {
+    "t": 533,
+    "label": "UERJ: bolsa após matrícula"
+   },
+   {
+    "t": 655,
+    "label": "Hipótese fria"
+   },
+   {
+    "t": 805,
+    "label": "Cinco movimentos"
+   },
+   {
+    "t": 1121,
+    "label": "Autores sem misturar"
+   },
+   {
+    "t": 1669,
+    "label": "Mapa de prazos"
+   },
+   {
+    "t": 2093,
+    "label": "Estrutura do dossiê"
+   }
+  ]
+ },
+ {
+  "id": "ruta-final-para-medellin-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Ruta final para Medellín en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/ruta-final-para-medellin-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/ruta-final-para-medellin-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3043,
+  "mb": 17.4,
+  "description": "Ruta para Medellín en español colombiano, con traducción de Prin, partiendo de la verdad incómoda: todavía no hay ruta cerrada, ni pasaje, alojamiento o apoyo confirmados para el plan de marzo. El episodio ordena presupuesto, alojamiento dependiente del apoyo, escenarios de diez días, diario de campo y plan B, con la hipótesis fría del 30/12 como pregunta de campo.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura"
+   },
+   {
+    "t": 92,
+    "label": "Corrección del 30/12"
+   },
+   {
+    "t": 389,
+    "label": "Todavía no hay ruta cerrada"
+   },
+   {
+    "t": 444,
+    "label": "Alojamiento depende del apoyo"
+   },
+   {
+    "t": 499,
+    "label": "Presupuesto en voz alta"
+   },
+   {
+    "t": 612,
+    "label": "Escenarios de diez días"
+   },
+   {
+    "t": 772,
+    "label": "Hipótesis fría en la ruta"
+   },
+   {
+    "t": 991,
+    "label": "Cinco movimientos"
+   },
+   {
+    "t": 1654,
+    "label": "Diario de campo"
+   },
+   {
+    "t": 1868,
+    "label": "Plan B sin apoyo"
+   }
+  ]
+ },
+ {
+  "id": "uerj-beca-de-maestria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "UERJ: beca de maestría en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/uerj-beca-de-maestria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/uerj-beca-de-maestria-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3215,
+  "mb": 18.4,
+  "description": "Cómo funciona la beca de maestría en la UERJ, en español colombiano con traducción de Prin: hoy no hay selección aprobada, matrícula ni beca, y el orden es selección, matrícula regular y recién entonces concurrencia a la beca. La corrección del 30/12 convierte la nueva visión de la CAT en pregunta de investigación, con hipótesis fría, cinco movimientos, autores y riesgos de renta y tiempo.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura"
+   },
+   {
+    "t": 112,
+    "label": "Corrección aplicada a la maestría"
+   },
+   {
+    "t": 396,
+    "label": "Estado real: sin beca aún"
+   },
+   {
+    "t": 517,
+    "label": "Selección, matrícula y beca"
+   },
+   {
+    "t": 574,
+    "label": "Pregunta de investigación"
+   },
+   {
+    "t": 804,
+    "label": "Hipótesis fría"
+   },
+   {
+    "t": 1027,
+    "label": "Cinco movimientos"
+   },
+   {
+    "t": 1311,
+    "label": "Autores de la tesis general"
+   },
+   {
+    "t": 1877,
+    "label": "Riesgos de renta y tiempo"
+   },
+   {
+    "t": 3097,
+    "label": "Comprobación y próximo paso"
+   }
+  ]
+ },
+ {
+  "id": "uerj-bolsa-de-mestrado-como-participar-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "UERJ: bolsa de mestrado, como participar — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/uerj-bolsa-de-mestrado-como-participar-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/uerj-bolsa-de-mestrado-como-participar-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3389,
+  "mb": 19.4,
+  "description": "Como participar da bolsa de mestrado na UERJ, na ordem que não se inverte: programa e edital, seleção, matrícula regular e só então a bolsa, sem garantia. A versão de 30/12 aplica a nova visão da CAT à pergunta de pesquisa e percorre hipótese fria, cinco movimentos, autores, leitura de edital, riscos, ética e preparação prática, com o dossiê de Medellín como fortalecimento, não requisito.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura: como funciona a bolsa"
+   },
+   {
+    "t": 66,
+    "label": "Ordem: seleção, matrícula, bolsa"
+   },
+   {
+    "t": 251,
+    "label": "Professora indicada"
+   },
+   {
+    "t": 455,
+    "label": "Hipótese fria"
+   },
+   {
+    "t": 648,
+    "label": "Cinco movimentos"
+   },
+   {
+    "t": 965,
+    "label": "Autores da tese geral"
+   },
+   {
+    "t": 1567,
+    "label": "O que estudar antes do edital"
+   },
+   {
+    "t": 1768,
+    "label": "Preparação prática"
+   },
+   {
+    "t": 1831,
+    "label": "Ler o edital"
+   },
+   {
+    "t": 3274,
+    "label": "Frase de controle"
+   }
+  ]
+ },
+ {
+  "id": "vacante-vivere-mercado-y-posicionamiento-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30",
+  "title": "Vacante Vivere, mercado y posicionamiento en español colombiano — actualizado el 30/12",
+  "lang": "es",
+  "version": "atualizado-30dez",
+  "audio": "audio/vacante-vivere-mercado-y-posicionamiento-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.mp3",
+  "cover": "capas/vacante-vivere-mercado-y-posicionamiento-en-espanol-colombiano-actualizado-el-30-de-diciembre-2026-12-30.webp",
+  "duration_sec": 3157,
+  "mb": 18.1,
+  "description": "Análisis en español colombiano, con traducción de Prin, de la vacante de Coordinador de Proyectos en Vivere Entretenimento, separando hecho, inferencia y juicio: nada fue enviado y falta la autorización de Marlon. La corrección del 30/12 presenta su método de registro e indicadores como posicionamiento de coordinación, con adherencia, preguntas previas, riesgos y síntesis del caso.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura"
+   },
+   {
+    "t": 102,
+    "label": "Corrección aplicada a la vacante"
+   },
+   {
+    "t": 326,
+    "label": "Nada enviado a Vivere"
+   },
+   {
+    "t": 425,
+    "label": "Hecho, inferencia y juicio"
+   },
+   {
+    "t": 604,
+    "label": "Adherencia prueba por prueba"
+   },
+   {
+    "t": 984,
+    "label": "CAT como método"
+   },
+   {
+    "t": 1719,
+    "label": "Preguntas antes de decidir"
+   },
+   {
+    "t": 1845,
+    "label": "Riesgos del caso"
+   },
+   {
+    "t": 2581,
+    "label": "Síntesis en 30 segundos"
+   },
+   {
+    "t": 3007,
+    "label": "Trabas de fidelidad"
+   }
+  ]
+ },
+ {
+  "id": "vaga-vivere-mercado-e-posicionamento-atualizado-em-30-de-dezembro-2026-12-30",
+  "title": "Vaga Vivere, mercado e posicionamento — atualizado em 30/12",
+  "lang": "pt",
+  "version": "atualizado-30dez",
+  "audio": "audio/vaga-vivere-mercado-e-posicionamento-atualizado-em-30-de-dezembro-2026-12-30.mp3",
+  "cover": "capas/vaga-vivere-mercado-e-posicionamento-atualizado-em-30-de-dezembro-2026-12-30.webp",
+  "duration_sec": 3749,
+  "mb": 21.5,
+  "description": "Análise fria da vaga de Coordenador de Projetos da Vivere Entretenimento, atualizada em 30/12, separando fato, inferência e juízo e sem candidatura enviada. O episódio cruza requisitos e perfil, lacunas como fomento comercial, posicionamento no mercado, salário de referência frente ao piso CLT de R$ 3.500, plano de ação e simulação de entrevista.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura atualizada"
+   },
+   {
+    "t": 136,
+    "label": "Correção de 30/12 aplicada à vaga"
+   },
+   {
+    "t": 348,
+    "label": "Hipótese fria"
+   },
+   {
+    "t": 794,
+    "label": "Autores como repertório"
+   },
+   {
+    "t": 1153,
+    "label": "Checklist de decisão"
+   },
+   {
+    "t": 1238,
+    "label": "Análise completa da vaga"
+   },
+   {
+    "t": 1655,
+    "label": "Paralelo com seu perfil"
+   },
+   {
+    "t": 2183,
+    "label": "Lacunas"
+   },
+   {
+    "t": 2632,
+    "label": "Salário de mercado"
+   },
+   {
+    "t": 3301,
+    "label": "Simulação de entrevista"
+   }
+  ]
+ },
+ {
+  "id": "pt-casa-kolacho-antigo",
+  "title": "Casa Kolacho: a parede que virou escola e trabalho",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-casa-kolacho-antigo.mp3",
+  "cover": "capas/pt-casa-kolacho-antigo.webp",
+  "duration_sec": 382,
+  "mb": 2.2,
+  "description": "Episódio curto sobre a história da Casa Kolacho, na Comuna 13 de Medellín, além do roteiro turístico: rap, memória da Operação Órion, homenagem a Héctor Pacheco, o Kolacho, e o Graffitour que antecedeu a casa. Mostra como escola de hip-hop, galeria, loja, café e estúdio geram renda sem deixar de ser formação, e levanta os riscos do turismo, as tensões no território e perguntas de escuta para a primeira conversa.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Abertura: a história por trás do nome"
+   },
+   {
+    "t": 35,
+    "label": "Rap, violência e Operação Órion"
+   },
+   {
+    "t": 65,
+    "label": "Kolacho: o nome como homenagem"
+   },
+   {
+    "t": 94,
+    "label": "Graffitour antes da casa"
+   },
+   {
+    "t": 121,
+    "label": "Escola, galeria, loja: economia criativa concreta"
+   },
+   {
+    "t": 156,
+    "label": "Risco: memória virar produto do turismo"
+   },
+   {
+    "t": 183,
+    "label": "Três perguntas para a primeira conversa"
+   },
+   {
+    "t": 263,
+    "label": "Os quatro elementos do hip-hop como método"
+   },
+   {
+    "t": 296,
+    "label": "Território: San Javier e o efeito em cadeia"
+   },
+   {
+    "t": 334,
+    "label": "Tensões, limites e o que não vender"
+   }
+  ]
+ },
+ {
+  "id": "pt-trajetoria-antigo",
+  "title": "Marlon Melo: trajetória",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-trajetoria-antigo.mp3",
+  "cover": "capas/pt-trajetoria-antigo.webp",
+  "duration_sec": 2536,
+  "mb": 14.5,
+  "description": "A trajetória de Marlon Melo a partir do Quilombo do Camorim, em Jacarepaguá: formação em camadas, trabalho na rede socioassistencial da SMAS por organizações parceiras e a pergunta de como transformar o que a comunidade já sabe fazer em projeto organizado, com recurso circulando no território. Passa pelo Samba Miudinho, pelo Hip Hop Dellas e pelo Caderninho dos Crias, com números declarados com método, até a cartografia afetiva territorial e a defesa de investimento, não tutela, para a favela.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Começa no território: a pergunta que acompanha Marlon"
+   },
+   {
+    "t": 202,
+    "label": "Formação em camadas e jovem aprendiz"
+   },
+   {
+    "t": 405,
+    "label": "Rede socioassistencial: parceiras, não servidor direto"
+   },
+   {
+    "t": 608,
+    "label": "Samba Miudinho: de aluno a curador"
+   },
+   {
+    "t": 811,
+    "label": "Hip Hop Dellas e Favela Arte"
+   },
+   {
+    "t": 1014,
+    "label": "Caderninho dos Crias e número honesto"
+   },
+   {
+    "t": 1217,
+    "label": "Cartografia afetiva territorial em funcionamento"
+   },
+   {
+    "t": 1420,
+    "label": "Desafio: transformar prova em programa contínuo"
+   },
+   {
+    "t": 1825,
+    "label": "Ética com criança, foto e autorização"
+   },
+   {
+    "t": 2231,
+    "label": "Prova organizada: documentos e segunda via"
+   }
+  ]
+ },
+ {
+  "id": "pt-orientacao-antigo",
+  "title": "Marlon Melo: orientação acadêmica e profissional",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-orientacao-antigo.mp3",
+  "cover": "capas/pt-orientacao-antigo.webp",
+  "duration_sec": 2522,
+  "mb": 14.5,
+  "description": "Conversa de orientação acadêmica e profissional com regra explícita: ser fiel aos fatos, sem inflar nem diminuir, separando o que está provado, o que está em construção e o que falta. Examina provas como o Samba Miudinho, lacunas como Excel intermediário e divergências em Catho e LinkedIn, e monta plano de estudo aplicado, posts, métricas, candidatura seletiva para coordenação CLT e estrutura de artigo.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Orientação com frieza: fiel aos fatos"
+   },
+   {
+    "t": 201,
+    "label": "Provas: Samba Miudinho e curadoria"
+   },
+   {
+    "t": 403,
+    "label": "Lacunas nomeadas: Excel e plano de estudo"
+   },
+   {
+    "t": 605,
+    "label": "Candidatura seletiva e conversa qualificada"
+   },
+   {
+    "t": 807,
+    "label": "Correções pendentes em Catho e LinkedIn"
+   },
+   {
+    "t": 1008,
+    "label": "Excel aplicado a projeto, semana a semana"
+   },
+   {
+    "t": 1210,
+    "label": "Posts, constância e métricas que importam"
+   },
+   {
+    "t": 1412,
+    "label": "Passos: candidatar-se seletivamente e medir"
+   },
+   {
+    "t": 1815,
+    "label": "Artigo: problema, método, casos e limites"
+   },
+   {
+    "t": 2219,
+    "label": "Revisar o que funcionou e repetir o formato"
+   }
+  ]
+ },
+ {
+  "id": "pt-roteiro-medellin-antigo",
+  "title": "Marlon Melo: roteiro final para Medellín",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-roteiro-medellin-antigo.mp3",
+  "cover": "capas/pt-roteiro-medellin-antigo.webp",
+  "duration_sec": 2554,
+  "mb": 14.6,
+  "description": "Roteiro organizado, mas não fechado, para a viagem de pesquisa a Medellín planejada para março, ainda dependente de apoio educacional, documento, passagem e hospedagem, com orçamento de R$ 5 mil somando recursos próprios e empréstimo cogitado. Trata do risco da parcela, da exigência de residência para Narrativas Digitais, seguro, conta diária, troca por hospedagem, registro em dossiê e sequência de responsabilidades antes, durante e depois da viagem.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Roteiro organizado, não confirmado: orçamento e dependências"
+   },
+   {
+    "t": 204,
+    "label": "Empréstimo: parcela, juro e piso de dignidade"
+   },
+   {
+    "t": 408,
+    "label": "Deslocamento e apoio educacional"
+   },
+   {
+    "t": 612,
+    "label": "Narrativas Digitais exige residência em Medellín"
+   },
+   {
+    "t": 817,
+    "label": "Seguro, vacinas e saúde na conta desde o início"
+   },
+   {
+    "t": 1021,
+    "label": "Quanto pode gastar por dia: a conta simples"
+   },
+   {
+    "t": 1430,
+    "label": "Prometer pouco e cuidado com troca em hostel"
+   },
+   {
+    "t": 1634,
+    "label": "Dossiê: registrar objetivo, fotos, custos e limites"
+   },
+   {
+    "t": 1838,
+    "label": "Sequência final: antes, durante e depois"
+   },
+   {
+    "t": 2247,
+    "label": "Apresentação de quem ele é para cada interlocutor"
+   }
+  ]
+ },
+ {
+  "id": "pt-analise-fria-antigo",
+  "title": "Marlon Melo: análise fria e roteiro ao sucesso",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-analise-fria-antigo.mp3",
+  "cover": "capas/pt-analise-fria-antigo.webp",
+  "duration_sec": 882,
+  "mb": 5.1,
+  "description": "Análise fria da carreira em quatro blocos — onde Marlon está, seu ativo raro, gargalos e posicionamento vencedor — seguida de roteiro de direcionamento para sucesso e estabilidade. Define cargo-alvo de coordenação, piso a partir de R$ 3.500 por mês em regime CLT, estudo aplicado de finanças de projeto, prova organizada e filtros para recusar vaga sem carteira assinada ou promessa sem comprovação.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Quatro blocos, sem enfeite"
+   },
+   {
+    "t": 70,
+    "label": "Bloco um: onde você está de verdade"
+   },
+   {
+    "t": 211,
+    "label": "Bloco dois: ativo raro e frase de valor"
+   },
+   {
+    "t": 282,
+    "label": "Bloco três: gargalo de finanças e Excel"
+   },
+   {
+    "t": 352,
+    "label": "Gargalos: visibilidade e prova organizada"
+   },
+   {
+    "t": 423,
+    "label": "Bloco quatro: posicionamento e piso de R$ 3.500"
+   },
+   {
+    "t": 493,
+    "label": "Roteiro de 21 a 45 dias: candidaturas CLT"
+   },
+   {
+    "t": 564,
+    "label": "Meta de um a três anos: coordenação e autoria"
+   },
+   {
+    "t": 705,
+    "label": "Filtros de vaga e estudo técnico aplicado"
+   },
+   {
+    "t": 837,
+    "label": "Proteger o nome: nunca prometer o que não aconteceu"
+   }
+  ]
+ },
+ {
+  "id": "pt-trajetoria-cat-antigo",
+  "title": "Marlon Melo: trajetória, objetivos e CAT",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-trajetoria-cat-antigo.mp3",
+  "cover": "capas/pt-trajetoria-cat-antigo.webp",
+  "duration_sec": 3045,
+  "mb": 17.4,
+  "description": "Resumo da trajetória profissional, pessoal e acadêmica de Marlon, dos objetivos e dos próximos passos, e de onde o aplicativo CAT Viva se conecta com essa história para reconhecimento e legado sem propaganda vazia. Percorre Quilombo do Camorim, precisão sobre vínculos e cargos, Samba Miudinho, coordenação em crise, referencial teórico, transição para coordenação CLT, mestrado e governança dos modelos de intervenção, fechando com plano executável de 90 dias.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Trajetória, objetivos e CAT Viva: fiel aos fatos"
+   },
+   {
+    "t": 243,
+    "label": "Cartografia afetiva e precisão sobre a Medmach"
+   },
+   {
+    "t": 487,
+    "label": "Samba Miudinho: mérito de edição e curadoria"
+   },
+   {
+    "t": 730,
+    "label": "Coordenar na crise: o que o CAT precisa aprender"
+   },
+   {
+    "t": 974,
+    "label": "Referencial teórico e ponto de partida acadêmico"
+   },
+   {
+    "t": 1218,
+    "label": "Objetivo um: transição para coordenação CLT"
+   },
+   {
+    "t": 1461,
+    "label": "Mestrado, reconhecimento e legado"
+   },
+   {
+    "t": 1705,
+    "label": "Banco de modelos com curadoria e aprovação"
+   },
+   {
+    "t": 2192,
+    "label": "Governança: crédito, versão e proteção de dados"
+   },
+   {
+    "t": 2679,
+    "label": "Plano executável de 90 dias"
+   }
+  ]
+ },
+ {
+  "id": "pt-html-brics-antigo",
+  "title": "Documento do BRICS explicado ponto a ponto",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-html-brics-antigo.mp3",
+  "cover": "capas/pt-html-brics-antigo.webp",
+  "duration_sec": 3511,
+  "mb": 20.1,
+  "description": "Leitura orientada, ponto a ponto e sem massagem de ego, do documento do BRICS em sua versão HTML: o que cada parte faz, onde está forte, onde uma banca pode atacar e o que depende de Marlon antes do envio. Examina tese de fomento à infraestrutura cultural existente, referencial teórico, método em cinco movimentos, casos Hip Hop Dellas e Samba Miudinho, checklist de envio e respostas de defesa, como a diferença entre fomento e tutela.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "HTML é leitura; anexo é o que a banca avalia"
+   },
+   {
+    "t": 561,
+    "label": "Escuta e mapeamento: resumo e prova numérica"
+   },
+   {
+    "t": 842,
+    "label": "Organizar infraestrutura que já existe"
+   },
+   {
+    "t": 1123,
+    "label": "Método sistematizado em cinco movimentos"
+   },
+   {
+    "t": 1404,
+    "label": "Protagonismo feminino e cuidado na programação"
+   },
+   {
+    "t": 1966,
+    "label": "Contribuição ao seminário: método replicável, Sul Global"
+   },
+   {
+    "t": 2247,
+    "label": "Checklist de envio: números com método e dados pessoais"
+   },
+   {
+    "t": 2527,
+    "label": "Defesa: afeto que virou infraestrutura"
+   },
+   {
+    "t": 2808,
+    "label": "Fomento versus tutela"
+   },
+   {
+    "t": 3335,
+    "label": "Dossiê e próximos passos, aprovado ou não"
+   }
+  ]
+ },
+ {
+  "id": "pt-vivere-antigo",
+  "title": "Vaga Vivere, mercado e posicionamento",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-vivere-antigo.mp3",
+  "cover": "capas/pt-vivere-antigo.webp",
+  "duration_sec": 3349,
+  "mb": 19.2,
+  "description": "Análise fria da vaga de Coordenador de Projetos da Vivere Entretenimento, na Barra da Tijuca, presencial e CLT, com salário a combinar, separando fato verificado, inferência rotulada e juízo de carreira. Confronta pontos fortes e lacunas de Marlon com o desenho provável do cargo, o piso de R$ 3.500, perguntas para a entrevista, cenários de proposta e roteiro dos primeiros 90 dias, sem promessa de contratação.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "A vaga e a pergunta central: combina com o plano CLT?"
+   },
+   {
+    "t": 535,
+    "label": "Desenho provável do cargo a confirmar com o recrutador"
+   },
+   {
+    "t": 803,
+    "label": "Pontos fortes: Samba Miudinho em tradução comercial"
+   },
+   {
+    "t": 1071,
+    "label": "Captação real e lidar com crise"
+   },
+   {
+    "t": 1339,
+    "label": "Lacuna comercial: proposta, preço e escopo"
+   },
+   {
+    "t": 1607,
+    "label": "Posicionamento: acordo parcial, depende de condições"
+   },
+   {
+    "t": 1875,
+    "label": "Perguntas dele para a empresa na entrevista"
+   },
+   {
+    "t": 2143,
+    "label": "Piso falado cedo e mercado de coordenação CLT"
+   },
+   {
+    "t": 2947,
+    "label": "Cenários de proposta e decisão"
+   },
+   {
+    "t": 3181,
+    "label": "Primeiros 90 dias com indicador e resultado"
+   }
+  ]
+ },
+ {
+  "id": "pt-portfolio-antigo",
+  "title": "Portfólio, Medellín, dossiê, UERJ e BRICS",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-portfolio-antigo.mp3",
+  "cover": "capas/pt-portfolio-antigo.webp",
+  "duration_sec": 422,
+  "mb": 2.4,
+  "description": "Como portfólio, viagem a Medellín, dossiê da experiência, candidatura à UERJ e BRICS se conectam num plano só. Episódio antigo que reúne esses cinco componentes citados no título: portfólio, Medellín, dossiê, UERJ e BRICS.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Portfólio, Medellín, dossiê, UERJ e BRICS: um plano só"
+   },
+   {
+    "t": 70,
+    "label": "Portfólio"
+   },
+   {
+    "t": 141,
+    "label": "Viagem a Medellín"
+   },
+   {
+    "t": 211,
+    "label": "Dossiê da experiência"
+   },
+   {
+    "t": 282,
+    "label": "Candidatura à UERJ"
+   },
+   {
+    "t": 352,
+    "label": "BRICS"
+   }
+  ]
+ },
+ {
+  "id": "pt-brics-participar-antigo",
+  "title": "BRICS Festival: como participar",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-brics-participar-antigo.mp3",
+  "cover": "capas/pt-brics-participar-antigo.webp",
+  "duration_sec": 203,
+  "mb": 1.2,
+  "description": "Como participar do seminário internacional do BRICS Festival: proposta, resumo, artigo e apresentação. Episódio antigo dedicado a esses componentes da participação citados na descrição do catálogo.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "BRICS Festival: como participar"
+   },
+   {
+    "t": 34,
+    "label": "Seminário internacional"
+   },
+   {
+    "t": 68,
+    "label": "Proposta"
+   },
+   {
+    "t": 102,
+    "label": "Resumo"
+   },
+   {
+    "t": 135,
+    "label": "Artigo"
+   },
+   {
+    "t": 169,
+    "label": "Apresentação"
+   }
+  ]
+ },
+ {
+  "id": "pt-uerj-antigo",
+  "title": "UERJ: bolsa de mestrado, como participar",
+  "lang": "pt",
+  "version": "antigo",
+  "audio": "audio/pt-uerj-antigo.mp3",
+  "cover": "capas/pt-uerj-antigo.webp",
+  "duration_sec": 232,
+  "mb": 1.3,
+  "description": "Como funciona a bolsa de mestrado na UERJ: seleção, matrícula como aluno regular e concorrência CAPES/CNPq/FAPERJ. Episódio antigo dedicado a esses componentes citados na descrição do catálogo.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "UERJ: bolsa de mestrado, como participar"
+   },
+   {
+    "t": 39,
+    "label": "Como funciona a bolsa"
+   },
+   {
+    "t": 78,
+    "label": "Seleção"
+   },
+   {
+    "t": 117,
+    "label": "Matrícula como aluno regular"
+   },
+   {
+    "t": 155,
+    "label": "Concorrência"
+   },
+   {
+    "t": 194,
+    "label": "CAPES, CNPq e FAPERJ"
+   }
+  ]
+ },
+ {
+  "id": "es-casa-kolacho-antigo",
+  "title": "Casa Kolacho en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-casa-kolacho-antigo.mp3",
+  "cover": "capas/es-casa-kolacho-antigo.webp",
+  "duration_sec": 3923,
+  "mb": 22.5,
+  "description": "Prin y Santiago enseñan español colombiano despacio a partir de la Casa Kolacho, colectivo de hip hop de la Comuna trece de Medellín presentado como escuela, con tours y consultoría cultural. El episodio practica vocabulario de cultura y territorio, la tesis y los cinco movimientos de la cartografía afectiva territorial, los casos Hip Hop Dellas y Samba Miudinho, frases para llegar y preguntar, y la economía creativa. Cierra con la propuesta de charla y las preguntas de investigación, sin prometer apoyo ni viaje confirmado.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y palabras básicas de cultura y territorio"
+   },
+   {
+    "t": 638,
+    "label": "Qué es la Casa Kolacho, sin inventar"
+   },
+   {
+    "t": 1043,
+    "label": "Repaso de vocabulario y frases de respeto"
+   },
+   {
+    "t": 1242,
+    "label": "La tesis y la cartografía afectiva territorial"
+   },
+   {
+    "t": 1873,
+    "label": "Casos: Hip Hop Dellas y Samba Miudinho"
+   },
+   {
+    "t": 2446,
+    "label": "Llegar, saludar y pedir direcciones"
+   },
+   {
+    "t": 2882,
+    "label": "Economía creativa, ingresos y presupuesto"
+   },
+   {
+    "t": 3343,
+    "label": "Propuesta, preguntas de investigación y presentación"
+   }
+  ]
+ },
+ {
+  "id": "es-portafolio-antigo",
+  "title": "Portafolio, Medellín, dosier, UERJ y BRICS en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-portafolio-antigo.mp3",
+  "cover": "capas/es-portafolio-antigo.webp",
+  "duration_sec": 3573,
+  "mb": 20.5,
+  "description": "Prin y Santiago ordenan en español colombiano el portafolio de Marlon, el plan de Medellín, el dosier de la experiencia, la maestría en la UERJ y la propuesta para el BRICS Festival. El episodio distingue plan, propuesta y confirmación: el viaje de marzo y el apoyo no están confirmados, la beca solo se compite después de la selección y la matrícula, y nada fue enviado todavía. Termina con frases completas para presentarse, repaso y lista de tareas.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: portafolio, Medellín, dosier, UERJ y BRICS"
+   },
+   {
+    "t": 145,
+    "label": "Quién es Marlon, con verdad y respeto"
+   },
+   {
+    "t": 321,
+    "label": "Vocabulario del portafolio y de los proyectos"
+   },
+   {
+    "t": 944,
+    "label": "Casos, método y fomento en el vocabulario"
+   },
+   {
+    "t": 1352,
+    "label": "El plan de Medellín, sin expectativas falsas"
+   },
+   {
+    "t": 1440,
+    "label": "El dosier: notas, fotos con permiso y aprendizajes"
+   },
+   {
+    "t": 1894,
+    "label": "Maestría en la UERJ y beca después de la selección"
+   },
+   {
+    "t": 1988,
+    "label": "BRICS Festival: plazo y propuesta sin enviar"
+   },
+   {
+    "t": 2495,
+    "label": "Frases completas para una conversación real"
+   },
+   {
+    "t": 3235,
+    "label": "Repaso y lista de tareas"
+   }
+  ]
+ },
+ {
+  "id": "es-brics-participar-antigo",
+  "title": "BRICS Festival en español colombiano: cómo participar",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-brics-participar-antigo.mp3",
+  "cover": "capas/es-brics-participar-antigo.webp",
+  "duration_sec": 3334,
+  "mb": 19.1,
+  "description": "Prin y Santiago explican en español colombiano cómo participar en el BRICS Festival con la propuesta de Marlon sobre cartografía afectiva territorial, paso a paso y sin inventar. Recorren la convocatoria y el plazo del treinta y uno de diciembre de dos mil veintiséis, el resumen de hasta quinientas palabras, el artículo de por lo menos mil, el formulario, el envío y los escenarios posibles después de enviar. Cierra con frases útiles para la presentación, repaso y lista de tareas, dejando claro que todavía no se envió nada.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: qué es participar en el BRICS Festival"
+   },
+   {
+    "t": 151,
+    "label": "La verdad del proceso: preparación sin envío"
+   },
+   {
+    "t": 252,
+    "label": "Vocabulario: convocatoria, plazo, categoría y formulario"
+   },
+   {
+    "t": 730,
+    "label": "Convocatoria y formulario real, campo por campo"
+   },
+   {
+    "t": 1168,
+    "label": "El resumen: qué, por qué, cómo y para qué"
+   },
+   {
+    "t": 1295,
+    "label": "El artículo: estructura, casos y palabras clave"
+   },
+   {
+    "t": 1757,
+    "label": "Formulario y envío, paso a paso"
+   },
+   {
+    "t": 1838,
+    "label": "Escenarios después del envío y presentación"
+   },
+   {
+    "t": 2297,
+    "label": "Frases útiles para presentar y responder"
+   },
+   {
+    "t": 3021,
+    "label": "Repaso y lista de tareas del festival"
+   }
+  ]
+ },
+ {
+  "id": "es-uerj-antigo",
+  "title": "UERJ: beca de maestría en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-uerj-antigo.mp3",
+  "cover": "capas/es-uerj-antigo.webp",
+  "duration_sec": 3557,
+  "mb": 20.4,
+  "description": "Prin y Santiago explican en español colombiano cómo participar en una selección de maestría en la UERJ y, solo después de la matrícula regular, competir por una beca, sin ninguna garantía. Nombran CAPES, CNPq y FAPERJ como fuentes posibles y ordenan el camino: elegir el programa, leer la convocatoria, preparar documentos y proyecto, participar en la selección y matricularse si hay aprobación. Incluye vocabulario, preguntas y respuestas, frases útiles y una conversación de práctica en una secretaría académica.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: primero la selección, después la beca"
+   },
+   {
+    "t": 176,
+    "label": "Vocabulario: maestría, beca, cupo y convocatoria"
+   },
+   {
+    "t": 980,
+    "label": "Preguntas y respuestas sobre el proceso"
+   },
+   {
+    "t": 1273,
+    "label": "Frases útiles: programa, proyecto y método"
+   },
+   {
+    "t": 2343,
+    "label": "Práctica en una secretaría académica"
+   },
+   {
+    "t": 2756,
+    "label": "Elegir programa por tema y línea de investigación"
+   },
+   {
+    "t": 3059,
+    "label": "El aporte para el territorio y la universidad"
+   },
+   {
+    "t": 3363,
+    "label": "Repaso: competir no es ganar, sin garantía"
+   }
+  ]
+ },
+ {
+  "id": "es-trayectoria-antigo",
+  "title": "Marlon Melo: trayectoria en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-trayectoria-antigo.mp3",
+  "cover": "capas/es-trayectoria-antigo.webp",
+  "duration_sec": 3598,
+  "mb": 20.6,
+  "description": "Prin y Santiago cuentan en español colombiano la trayectoria de Marlon Melo, nacido en mil novecientos noventa y seis y del Quilombo do Camorim, en Jacarepaguá, Río de Janeiro. Recorren su formación en Administración en tres niveles y en Gestión Cultural, su trabajo en la red socioasistencial por medio de organizaciones asociadas —no como servidor directo de la municipalidad— y sus proyectos, con el crédito a Cruella por idealizar el Hip Hop Dellas y la curaduría compartida del Samba Miudinho. También practican cómo presentarse y su objetivo de un empleo formal de coordinación desde tres mil quinientos reales por mes.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: contar la trayectoria con verdad"
+   },
+   {
+    "t": 112,
+    "label": "Vocabulario: formación, trabajo y territorio"
+   },
+   {
+    "t": 938,
+    "label": "Preguntas y respuestas con datos fieles"
+   },
+   {
+    "t": 1329,
+    "label": "Frases para presentarse en una conversación real"
+   },
+   {
+    "t": 2486,
+    "label": "Presentación completa en primera persona"
+   },
+   {
+    "t": 2658,
+    "label": "Práctica de entrevista de trabajo"
+   },
+   {
+    "t": 3080,
+    "label": "Repaso del trabajo en la red socioasistencial"
+   },
+   {
+    "t": 3277,
+    "label": "Repaso de casos y estimación honesta"
+   }
+  ]
+ },
+ {
+  "id": "es-orientacion-antigo",
+  "title": "Orientación académica y profesional en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-orientacion-antigo.mp3",
+  "cover": "capas/es-orientacion-antigo.webp",
+  "duration_sec": 3793,
+  "mb": 21.7,
+  "description": "Prin y Santiago hacen en español colombiano una orientación académica y profesional para ordenar la carrera, el estudio y el próximo paso de Marlon con verdad. El episodio presenta su perfil y su objetivo de coordinación con contrato formal y piso salarial, las brechas que se entrenan como Excel y finanzas, un plan de noventa días, LinkedIn y Catho con hechos, y las vacantes Sitawi, CIEDS y Vivere sin enviar nada sin autorización. Cierra con entrevista y negociación, orientación académica para la maestría y un repaso final.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: ordenar carrera, estudio y próximo paso"
+   },
+   {
+    "t": 105,
+    "label": "Tu perfil verdadero: formación, vínculo y pruebas"
+   },
+   {
+    "t": 563,
+    "label": "Objetivo de coordinación: piso y contrato formal"
+   },
+   {
+    "t": 992,
+    "label": "Brechas que se entrenan: Excel, finanzas y escala"
+   },
+   {
+    "t": 1423,
+    "label": "Plan de noventa días, mes a mes"
+   },
+   {
+    "t": 1846,
+    "label": "LinkedIn y Catho con hechos, sin futuro no confirmado"
+   },
+   {
+    "t": 2231,
+    "label": "Vacantes y autorización: Sitawi, CIEDS y Vivere"
+   },
+   {
+    "t": 2606,
+    "label": "Entrevista y negociación del salario base"
+   },
+   {
+    "t": 2976,
+    "label": "Orientación académica: maestría, lectura y escritura"
+   },
+   {
+    "t": 3338,
+    "label": "Repaso final y próximo paso único"
+   }
+  ]
+ },
+ {
+  "id": "es-ruta-medellin-antigo",
+  "title": "Ruta final para Medellín en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-ruta-medellin-antigo.mp3",
+  "cover": "capas/es-ruta-medellin-antigo.webp",
+  "duration_sec": 3943,
+  "mb": 22.6,
+  "description": "Prin y Santiago preparan en español colombiano la ruta de Marlon a Medellín con apoyo primero y dinero cuidado, separando plan, propuesta y confirmación. El episodio mira el dinero corto —tres mil reales y un préstamo no confirmado—, el apoyo educativo antes de decidir ciudad y alojamiento, la Casa Kolacho y la economía creativa, el curso que exige residencia y la decisión entre Cali, Medellín o una sola ciudad. Termina con frases para llegar y conversar, diario de campo, registro del regreso y repaso final, sin pasaje ni reserva confirmados.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: ruta a Colombia con apoyo primero"
+   },
+   {
+    "t": 109,
+    "label": "La ruta y la verdad del plan"
+   },
+   {
+    "t": 557,
+    "label": "Dinero corto y cuidado: presupuesto y préstamo"
+   },
+   {
+    "t": 997,
+    "label": "Apoyo educativo primero, alojamiento cercano después"
+   },
+   {
+    "t": 1460,
+    "label": "Casa Kolacho y economía creativa, sin enviar nada"
+   },
+   {
+    "t": 1939,
+    "label": "Curso que exige residencia: sin certificado sin respuesta oficial"
+   },
+   {
+    "t": 2377,
+    "label": "Cali, Medellín o una sola ciudad: criterios y plan alternativo"
+   },
+   {
+    "t": 2793,
+    "label": "Frases para llegar, pedir ayuda y conversar"
+   },
+   {
+    "t": 3193,
+    "label": "Diario, registro de gastos y regreso"
+   },
+   {
+    "t": 3593,
+    "label": "Repaso final y próximo paso único"
+   }
+  ]
+ },
+ {
+  "id": "es-analisis-frio-antigo",
+  "title": "Análisis frío y ruta al éxito en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-analisis-frio-antigo.mp3",
+  "cover": "capas/es-analisis-frio-antigo.webp",
+  "duration_sec": 3635,
+  "mb": 20.8,
+  "description": "Prin y Santiago hacen en español colombiano un análisis frío de Marlon, sin masaje al ego: miran pruebas, vacíos y el próximo paso. Repasan sus activos —Administración en tres niveles, gestión cultural, red socioasistencial desde dos mil veintiuno, territorio y método con nombre— y sus cuellos de botella, como Excel intermedio, finanzas del proyecto, red de decisores y prueba visible. La ruta apunta a un empleo formal de coordinación desde tres mil quinientos reales, con entrevista contada sin inflar y plan de noventa días.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: análisis frío, sin masaje al ego"
+   },
+   {
+    "t": 261,
+    "label": "No eres solo educador social: posicionamiento"
+   },
+   {
+    "t": 451,
+    "label": "Activos: Administración, gestión cultural y red"
+   },
+   {
+    "t": 1224,
+    "label": "Activo cinco: método con nombre"
+   },
+   {
+    "t": 1416,
+    "label": "La ruta al éxito en cuatro carriles"
+   },
+   {
+    "t": 1597,
+    "label": "Cuellos de botella: Excel y finanzas"
+   },
+   {
+    "t": 1976,
+    "label": "Red de decisores y prueba que se ve"
+   },
+   {
+    "t": 2342,
+    "label": "Objetivo material: empleo formal desde tres mil quinientos"
+   },
+   {
+    "t": 2733,
+    "label": "Entrevista: situación, acción y resultado honesto"
+   },
+   {
+    "t": 2925,
+    "label": "Plan de noventa días y cierre del análisis"
+   }
+  ]
+ },
+ {
+  "id": "es-trayectoria-cat-antigo",
+  "title": "Trayectoria, objetivos y CAT en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-trayectoria-cat-antigo.mp3",
+  "cover": "capas/es-trayectoria-cat-antigo.webp",
+  "duration_sec": 3696,
+  "mb": 21.2,
+  "description": "Prin y Santiago cuentan en español colombiano la trayectoria, los objetivos y la CAT Viva de Marlon, con fechas, hechos y crédito correcto a Cruella por el Hip Hop Dellas. El episodio recorre su origen en el Quilombo do Camorim, su formación, su trabajo desde dos mil veintiuno, el Caderninho dos Crias y el Samba Miudinho, y después la tesis de aumentar el fomento público y privado con el método en cinco movimientos. Cierra con la herramienta CAT Viva, la inteligencia artificial con aprobación humana, los modelos de intervención y los objetivos de empleo formal, BRICS, Colombia y maestría futura.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura: trayectoria con orden y hechos"
+   },
+   {
+    "t": 410,
+    "label": "Origen y formación en tres niveles"
+   },
+   {
+    "t": 756,
+    "label": "Hip Hop Dellas y Caderninho dos Crias"
+   },
+   {
+    "t": 1105,
+    "label": "Samba Miudinho: aprender curaduría"
+   },
+   {
+    "t": 1275,
+    "label": "La tesis y el fomento público y privado"
+   },
+   {
+    "t": 1623,
+    "label": "Método en cinco movimientos"
+   },
+   {
+    "t": 1950,
+    "label": "Qué es la CAT Viva y la IA con aprobación humana"
+   },
+   {
+    "t": 2295,
+    "label": "Modelos de intervención con ejemplo honesto"
+   },
+   {
+    "t": 2472,
+    "label": "Objetivos: empleo, BRICS, Colombia y maestría"
+   },
+   {
+    "t": 3192,
+    "label": "Presentarte en español y cierre"
+   }
+  ]
+ },
+ {
+  "id": "es-documento-brics-antigo",
+  "title": "El documento del BRICS explicado punto por punto en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-documento-brics-antigo.mp3",
+  "cover": "capas/es-documento-brics-antigo.webp",
+  "duration_sec": 3787,
+  "mb": 21.7,
+  "description": "Prin y Santiago explican en español colombiano, punto por punto, el documento del BRICS Festival de Marlon: título, resumen, artículo, tesis, autores, método y casos reales. En esta versión antigua el resumen tiene doscientas ochenta y cinco palabras, los autores se organizan en cuatro bloques y el formulario real verificado no tiene campo de resumen ni botón de anexo, por lo que se preparó un texto listo para pegar. También practican preguntas difíciles como banca, herramientas de gestión, escenarios de respuesta y frases de defensa sin fingir lecturas ni inventar datos.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y mapa del documento del BRICS"
+   },
+   {
+    "t": 248,
+    "label": "El título y la presentación de Marlon"
+   },
+   {
+    "t": 525,
+    "label": "Resumen, artículo y tesis central"
+   },
+   {
+    "t": 755,
+    "label": "Autores en cuatro bloques"
+   },
+   {
+    "t": 1160,
+    "label": "El método en cinco movimientos"
+   },
+   {
+    "t": 1409,
+    "label": "Casos reales: Hip Hop Dellas y Samba Miudinho"
+   },
+   {
+    "t": 1860,
+    "label": "El formulario real y el texto listo para pegar"
+   },
+   {
+    "t": 2082,
+    "label": "Preguntas difíciles, como banca"
+   },
+   {
+    "t": 2431,
+    "label": "Herramientas de gestión y escenarios de respuesta"
+   },
+   {
+    "t": 3160,
+    "label": "Defensa por autor y repaso final"
+   }
+  ]
+ },
+ {
+  "id": "es-vivere-antigo",
+  "title": "Vacante Vivere, mercado y posicionamiento en español colombiano",
+  "lang": "es",
+  "version": "antigo",
+  "audio": "audio/es-vivere-antigo.mp3",
+  "cover": "capas/es-vivere-antigo.webp",
+  "duration_sec": 3726,
+  "mb": 21.3,
+  "description": "Prin y Santiago analizan en español colombiano la vacante de coordinador de proyectos de la Vivere Entretenimento, el mercado y el posicionamiento profesional de Marlon, separando datos confirmados de juicios de mercado. Comparan requisitos y perfil sin vender la Gestión Cultural como posgrado, beneficios y salario base, rango plausible y posicionamiento en coordinación de proyectos sociales y culturales, gestión territorial y economía creativa. Practican negociación, preguntas para la empresa, entrevista, escenarios de oferta y errores comunes al buscar trabajo, sin afirmar lo que todavía debe verificarse.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Apertura y mapa: vacante, mercado y posicionamiento"
+   },
+   {
+    "t": 138,
+    "label": "Requisitos de la vacante y perfil de Marlon"
+   },
+   {
+    "t": 599,
+    "label": "Beneficios, salario base y mercado plausible"
+   },
+   {
+    "t": 886,
+    "label": "Posicionamiento profesional con una frase clara"
+   },
+   {
+    "t": 1117,
+    "label": "Negociación y preguntas para la empresa"
+   },
+   {
+    "t": 1444,
+    "label": "Práctica de entrevista en español"
+   },
+   {
+    "t": 1612,
+    "label": "Día a día del cargo y escenarios de oferta"
+   },
+   {
+    "t": 1971,
+    "label": "Mini currículo y vocabulario de carrera"
+   },
+   {
+    "t": 3053,
+    "label": "Errores comunes al buscar trabajo"
+   },
+   {
+    "t": 3356,
+    "label": "Pruebas organizadas, plan de noventa días y mensajes"
+   }
+  ]
+ }
 ]
