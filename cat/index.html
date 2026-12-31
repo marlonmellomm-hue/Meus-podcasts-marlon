@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAT — Cartografia Afetiva Territorial</title>
+<meta name="description" content="Aplicativo CAT: perguntas, modelos de intervenção, plano, Canvas, SWOT, checklist, orçamento e indicadores.">
+<style>
+:root{--bg:#050505;--card:#111;--card2:#181818;--txt:#f2f2f2;--mut:#b8c4b8;--neon:#39ff6a;--mag:#ff2ea6;--line:#2a2a2a;--warn:#ffd23f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:100%;overflow-x:hidden}
+a{color:var(--neon)}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:#050505f2;border-bottom:2px solid var(--neon);padding:10px 12px 8px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand h1{font-size:20px;margin:0;letter-spacing:.5px}.brand h1 span{color:var(--neon)}.brand small{color:var(--mag);font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
+nav button.on{background:var(--neon);color:#031207;border-color:var(--neon)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+section{display:none}section.on{display:block}
+.hero{border:1px solid var(--line);border-left:5px solid var(--mag);background:linear-gradient(135deg,#101010,#07130b);border-radius:16px;padding:18px}
+.hero h2{margin:0 0 8px;font-size:26px;line-height:1.15}.hero p{color:var(--mut);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--txt)}
+.tile b{display:block;color:var(--neon);font-size:17px;margin-bottom:4px}.tile span{color:var(--mut);font-size:13px;line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px}.mut{color:var(--mut);line-height:1.5}.small{font-size:13px}
+.tag{display:inline-block;border:1px solid var(--neon);color:var(--neon);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.tag.m{border-color:var(--mag);color:var(--mag)}
+.btn{background:var(--neon);color:#031207;border:0;border-radius:12px;padding:12px 16px;font-weight:800}
+.btn.mag{background:var(--mag);color:#fff}.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:110px}
+.progress{height:10px;background:#222;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--neon),var(--mag));transition:width .25s}
+.qtopic{color:var(--mag);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.qtitle{font-size:23px;line-height:1.25;margin:8px 0}
+.help{background:#0b160e;border:1px solid #1d3a24;border-radius:12px;padding:12px;color:#d8ecd8;line-height:1.5}
+.help b{color:var(--neon)}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:14px;margin:9px 0;line-height:1.4}
+.opt.sel{border-color:var(--neon);background:#0c2413;box-shadow:0 0 0 1px var(--neon)}
+.score{color:var(--warn);font-weight:800}
+ul{line-height:1.55;padding-left:20px}li{margin:5px 0}
+.canvas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.bloco{background:var(--card2);border-top:4px solid var(--neon);border-radius:12px;padding:13px}.bloco:nth-child(even){border-top-color:var(--mag)}
+.bloco h4{margin:0 0 7px;font-size:15px}.bloco p{margin:0;color:var(--mut);line-height:1.45;font-size:14px}
+.swot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere}th{color:var(--neon)}
+.check{display:flex;gap:11px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;line-height:1.4}
+.check input{width:22px;height:22px;accent-color:var(--neon);flex:0 0 auto}.check.done span{text-decoration:line-through;color:var(--mut)}
+.check small{display:block;color:var(--mag);font-weight:700;margin-top:3px}
+input[type=text],textarea,select{width:100%;background:#0d0d0d;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.chat div{border-radius:13px;padding:12px;margin:9px 0;line-height:1.5}.chat .me{background:#122b18;margin-left:12%}.chat .bot{background:var(--card2);margin-right:12%}
+.notice{border:1px solid var(--warn);color:#ffe9a3;border-radius:12px;padding:12px;line-height:1.45;background:#1a1605}
+footer{position:fixed;left:0;right:0;bottom:0;background:#050505f2;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:50}
+footer button{flex:1}
+@media(max-width:520px){.hero h2{font-size:23px}.qtitle{font-size:21px}main{padding:12px 10px 92px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>CAT <span>· Intervenção Certa</span></h1><small>app</small></div>
+  <nav id="nav" aria-label="Tópicos do CAT"></nav>
+</header>
+<main>
+  <section id="sec-inicio"></section>
+  <section id="sec-perguntas"></section>
+  <section id="sec-modelos"></section>
+  <section id="sec-plano"></section>
+  <section id="sec-canvas"></section>
+  <section id="sec-swot"></section>
+  <section id="sec-checklist"></section>
+  <section id="sec-orcamento"></section>
+  <section id="sec-indicadores"></section>
+  <section id="sec-perguntar"></section>
+</main>
+<footer>
+  <button class="btn ghost" onclick="go('perguntas')">Perguntas</button>
+  <button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button>
+  <button class="btn" onclick="go('plano')">Plano</button>
+</footer>
+<script>
+"use strict";
+const TOPICS=[["inicio","Início"],["perguntas","Perguntas"],["modelos","Modelos"],["plano","Plano"],["canvas","Canvas"],["swot","SWOT"],["checklist","Checklist"],["orcamento","Orçamento"],["indicadores","Indicadores"],["perguntar","Perguntar"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("cat-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("cat-"+k,JSON.stringify(v))}catch(e){}}};
+let state={answers:store.get("answers",{}),qi:store.get("qi",0),selected:store.get("selected",null),checks:store.get("checks",{}),proposals:store.get("proposals",[]),approved:store.get("approved",[]),chat:store.get("chat",[])};
+function save(){store.set("answers",state.answers);store.set("qi",state.qi);store.set("selected",state.selected);store.set("checks",state.checks);store.set("proposals",state.proposals);store.set("approved",state.approved);store.set("chat",state.chat)}
+/* 42 perguntas: [tema, pergunta, o que se pede, exemplo, segundo exemplo, [[opção,tags],...]] */
+const Q=[
+["Território","Onde a intervenção vai acontecer?","O lugar principal ajuda a pensar circulação, segurança e parcerias.","Ex.: praça do bairro, aos sábados.","Outro ex.: quintal de um coletivo, toda semana.",[["Praça ou rua do bairro",["rua","publico"]],["Escola, CRAS ou equipamento público",["parceria","publico"]],["Espaço do próprio coletivo",["espaco","autonomia"]],["Vários pontos do território",["circulacao","territorio"]],["Online e presencial",["digital","circulacao"]]]],
+["Território","Qual problema mais aperta hoje?","Escolha o problema que a intervenção precisa enfrentar primeiro.","Ex.: jovens sem renda e sem atividade.","Outro ex.: praça vazia e insegura à noite.",[["Falta de renda",["renda","trabalho"]],["Pouca atividade cultural",["cultura","publico"]],["Espaço vazio ou degradado",["espaco","rua"]],["Crianças sem atividade no contraturno",["criancas","educacao"]],["Comércios fracos, pouca circulação",["comercio","renda"]]]],
+["Ativos","Qual é o maior ativo que já existe aí?","Ativo é o que o território já tem e pode virar força do projeto.","Ex.: grafiteiras e grafiteiros bons no bairro.","Outro ex.: muitas jaqueiras e gente que cozinha bem.",[["Artistas e fazedores de cultura",["cultura","equipe"]],["Comida, receitas e saberes da cozinha",["comida","memoria"]],["Natureza: árvores, frutas, rio, horta",["natureza","jaca"]],["Memória e história do lugar",["memoria","territorio"]],["Rede de pessoas que se ajudam",["rede","parceria"]]]],
+["Ativos","Tem jaqueiras ou frutas abundantes no território?","Fruta abundante pode virar produto, oficina e renda — modelo Feito de Jaca.","Ex.: jaca caindo e estragando na rua.","Outro ex.: manga, banana e acerola em quintais.",[["Sim, muitas jaqueiras",["jaca","comida","renda"]],["Sim, outras frutas",["comida","renda"]],["Pouco, mas dá para plantar",["natureza","educacao"]],["Não tem",["sem-natureza"]],["Não sei ainda, preciso mapear",["mapeamento"]]]],
+["Memória","Que memória o território quer contar?","Memória vira conteúdo, identidade e argumento para fomento.","Ex.: história de quem fundou o bairro.","Outro ex.: festas antigas que acabaram.",[["Origem e fundadores do lugar",["memoria","territorio"]],["Festas e tradições que sumiram",["memoria","cultura"]],["Trabalho e lutas dos moradores",["memoria","direitos"]],["Natureza que existia antes",["memoria","natureza"]],["Ainda vamos escutar os moradores",["escuta","mapeamento"]]]],
+["Escuta","Vocês já escutaram os moradores sobre isso?","Escuta é o sentido da CAT: sem ela, o projeto fala sozinho.","Ex.: roda de conversa com 20 pessoas.","Outro ex.: formulário simples no WhatsApp.",[["Sim, roda de conversa feita",["escuta","rede"]],["Sim, conversas informais",["escuta"]],["Ainda não, é o primeiro passo",["escuta","mapeamento"]],["Escutamos só a equipe",["equipe"]]]],
+["Linguagens","Qual linguagem cultural combina mais?","A linguagem é o jeito de a intervenção acontecer.","Ex.: batalha de rima e grafite.","Outro ex.: feira de comida e artesanato.",[["Hip hop: rima, grafite, dança, DJ",["hiphop","juventude"]],["Música e festa popular",["musica","festa"]],["Comida e feira",["comida","comercio"]],["Artesanato e manualidades",["artesanato","renda"]],["Teatro, poesia e contação",["teatro","memoria"]],["Foto, vídeo e redes sociais",["digital","memoria"]]]],
+["Linguagens","Quem produz a arte ou o produto?","Quem produz define oficina, remuneração e protagonismo.","Ex.: artistas do bairro expõem e vendem.","Outro ex.: crianças produzem o caderninho.",[["Artistas do território",["cultura","renda"]],["Crianças e adolescentes",["criancas","educacao"]],["Mulheres do território",["mulheres","renda"]],["Idosos e mestres de saber",["memoria","educacao"]],["Todo mundo junto, mutirão",["rede","publico"]]]],
+["Público","Quem decide as prioridades?","Na CAT, o território decide: padroniza registro, nunca a prioridade.","Ex.: assembleia do coletivo decide.","Outro ex.: moradoras votam o tema da festa.",[["Coletivo local decide",["autonomia","governanca"]],["Moradores em assembleia",["governanca","escuta"]],["Equipe com consulta aos moradores",["escuta","equipe"]],["Instituição parceira decide",["parceria"]]]],
+["Público","Quem vocês querem alcançar primeiro?","Público primeiro ajuda a desenhar horário, linguagem e divulgação.","Ex.: meninas de 12 a 17 anos.","Outro ex.: comerciantes da rua principal.",[["Crianças",["criancas"]],["Adolescentes e jovens",["juventude"]],["Mulheres",["mulheres"]],["Idosos",["memoria"]],["Comerciantes locais",["comercio"]],["Famílias do bairro inteiro",["publico","familias"]]]],
+["Acessibilidade","Como garantir acesso de todo mundo?","Acessibilidade e diversidade entram no desenho, não no fim.","Ex.: rampa, Libras e entrada gratuita.","Outro ex.: horário que mãe solo consegue ir.",[["Gratuito e em local acessível",["acessibilidade","publico"]],["Libras, audiodescrição ou linguagem simples",["acessibilidade"]],["Horário pensado para quem cuida de filhos",["mulheres","familias"]],["Transporte ou ponto perto de ônibus",["circulacao","acessibilidade"]],["Ainda precisamos planejar isso",["acessibilidade","mapeamento"]]]],
+["Equipe","Quantas pessoas tocam o projeto hoje?","Equipe real define tamanho do plano sem fantasia.","Ex.: 3 pessoas fixas e voluntários.","Outro ex.: só eu por enquanto.",[["Só eu",["equipe-pequena"]],["2 a 5 pessoas",["equipe"]],["6 a 15 pessoas",["equipe","rede"]],["Mais de 15, rede grande",["rede"]]]],
+["Equipe","O que a equipe já sabe fazer bem?","Saber existente é ativo e reduz custo de formação.","Ex.: produção de evento e redes sociais.","Outro ex.: cozinha e venda na feira.",[["Produção cultural e eventos",["cultura","equipe"]],["Comunicação e redes sociais",["digital","equipe"]],["Cozinha, feira e vendas",["comida","comercio"]],["Educação e oficinas",["educacao","equipe"]],["Gestão, planilha e editais",["gestao","fomento"]]]],
+["Equipe","O que falta aprender?","Lacuna nomeada vira formação no plano, sem vergonha.","Ex.: escrever projeto para edital.","Outro ex.: precificar produto.",[["Escrever projetos e editais",["fomento","gestao"]],["Precificar e vender",["renda","comercio"]],["Comunicação e divulgação",["digital"]],["Organizar finanças e prestação de contas",["gestao"]],["Nada urgente",["equipe"]]]],
+["Espaço","Vocês têm espaço fixo?","Espaço define custo, guarda de material e continuidade.","Ex.: sala emprestada da associação.","Outro ex.: só a praça, sem sede.",[["Sede própria ou alugada",["espaco"]],["Espaço emprestado/parceiro",["parceria","espaco"]],["Só espaço público/rua",["rua","publico"]],["Sem espaço ainda",["espaco","risco"]]]],
+["Recursos","Quanto dinheiro existe hoje para começar?","Valor real de partida, sem contar promessa.","Ex.: R$ 500 do caixa do coletivo.","Outro ex.: nada, só material doado.",[["Nada ainda",["sem-recurso","fomento"]],["Até R$ 1.000",["recurso-pequeno"]],["R$ 1.000 a R$ 10.000",["recurso"]],["Acima de R$ 10.000",["recurso","fomento"]]]],
+["Recursos","De onde pode vir recurso?","Combinar fontes protege de depender de um edital só.","Ex.: edital municipal + comércio local.","Outro ex.: venda de produto + vaquinha.",[["Edital público",["fomento"]],["Comércio e empresas locais",["comercio","parceria"]],["Venda de produtos/serviços",["renda","comercio"]],["Doações e vaquinha",["rede"]],["Mistura de várias fontes",["fomento","renda","parceria"]]]],
+["Renda","Como a intervenção pode gerar renda local?","Renda circulando no território é objetivo, sem promessa de valor.","Ex.: feira com produtores do bairro.","Outro ex.: oficina paga para empresas.",[["Feira e venda de produtos locais",["comercio","renda"]],["Oficinas e serviços pagos",["educacao","renda"]],["Produtos da natureza (ex.: Feito de Jaca)",["jaca","comida","renda"]],["Ingresso solidário / couvert",["festa","renda"]],["Ainda não sabemos",["mapeamento","renda"]]]],
+["Comércios","Como estão os comércios do território?","Comércio local é parceiro, patrocinador e ponto de circulação.","Ex.: gráfica do bairro imprimiu de graça.","Outro ex.: bares topam apoiar a festa.",[["Fortes e parceiros",["comercio","parceria"]],["Existem, mas fracos",["comercio","renda"]],["Quase não há comércio",["comercio","risco"]],["Não mapeamos ainda",["mapeamento","comercio"]]]],
+["Parcerias","Quem já é parceiro ou pode ser?","Parceria nomeada vale mais que parceria imaginada.","Ex.: escola cede o pátio.","Outro ex.: CRAS divulga para as famílias.",[["Escola ou universidade",["parceria","educacao"]],["Equipamento público (CRAS, biblioteca, praça)",["parceria","publico"]],["Comércios locais",["comercio","parceria"]],["Outros coletivos e movimentos",["rede","parceria"]],["Nenhum ainda",["parceria","mapeamento"]]]],
+["Riscos","Qual o maior risco do projeto?","Risco nomeado entra no SWOT e no plano de prevenção.","Ex.: chuva cancela evento na rua.","Outro ex.: equipe cansar e desistir.",[["Falta de dinheiro no meio",["fomento","risco"]],["Equipe pequena e cansaço",["equipe-pequena","risco"]],["Chuva/clima em espaço aberto",["rua","risco"]],["Conflito ou insegurança no local",["risco","territorio"]],["Pouca gente aparecer",["publico","risco"]]]],
+["Continuidade","Com que frequência a intervenção acontece?","Continuidade é o que financiamento pontual costuma quebrar.","Ex.: todo sábado, o ano inteiro.","Outro ex.: uma edição grande por ano.",[["Semanal, contínua",["continuidade"]],["Mensal",["continuidade"]],["Edições pontuais/festival",["festa"]],["Ainda definindo",["mapeamento"]]]],
+["Fomento","Vocês já captaram recurso alguma vez?","Histórico ajuda a escolher edital do tamanho certo.","Ex.: ganhamos um edital pequeno.","Outro ex.: nunca tentamos.",[["Sim, edital aprovado",["fomento","gestao"]],["Tentamos e não aprovou",["fomento"]],["Só apoio de comércio/doação",["parceria","comercio"]],["Nunca tentamos",["fomento","mapeamento"]]]],
+["Fomento","Que tipo de financiamento vocês buscam?","O ideal da CAT é fomento contínuo, não só pontual.","Ex.: recurso para 12 meses de atividade.","Outro ex.: verba para uma edição.",[["Contínuo, para manter o ano todo",["fomento","continuidade"]],["Pontual, para uma edição",["festa","fomento"]],["Estrutura: equipamento e sede",["espaco","fomento"]],["Formação da equipe",["educacao","fomento"]]]],
+["Indicadores","Como vão saber que deu certo?","Indicador acordado antes evita discussão depois.","Ex.: 50 crianças por edição e lista de presença.","Outro ex.: renda média de quem vendeu na feira.",[["Número de participantes",["indicador","publico"]],["Renda gerada para moradores",["indicador","renda"]],["Produtos/obras produzidas",["indicador","cultura"]],["Parcerias firmadas",["indicador","parceria"]],["Histórias e depoimentos registrados",["indicador","memoria"]]]],
+["Registro","Como vocês registram o que acontece?","Registro padronizado é o que vira proposta financiável.","Ex.: fotos, lista de presença e planilha.","Outro ex.: só post no Instagram.",[["Fotos, listas e planilha",["registro","gestao"]],["Só redes sociais",["digital","registro"]],["Caderno e anotações",["registro"]],["Quase nada ainda",["registro","risco"]]]],
+["Comunicação","Como o público fica sabendo?","Divulgação no canal que o território realmente usa.","Ex.: carro de som e cartaz no comércio.","Outro ex.: Instagram e grupo de WhatsApp.",[["WhatsApp e boca a boca",["rede","digital"]],["Instagram/redes sociais",["digital"]],["Cartaz, faixa e comércio local",["comercio","rua"]],["Escola/CRAS divulga",["parceria","publico"]]]],
+["Juventude","Qual o papel dos jovens no projeto?","Jovem como autor e decisor, não só público.","Ex.: jovens produzem a batalha.","Outro ex.: jovens aprendem e depois ensinam.",[["Protagonistas e produtores",["juventude","autonomia"]],["Alunos das oficinas",["juventude","educacao"]],["Equipe de apoio",["juventude","equipe"]],["Ainda não participam",["juventude","mapeamento"]]]],
+["Mulheres","Como as mulheres participam e decidem?","Protagonismo feminino com decisão e remuneração, não enfeite.","Ex.: batalha só de minas, curadoria delas.","Outro ex.: feira das empreendedoras.",[["Curadoria e decisão delas",["mulheres","governanca"]],["Produtoras e vendedoras",["mulheres","renda"]],["Participantes das atividades",["mulheres","publico"]],["Precisamos fortalecer isso",["mulheres","mapeamento"]]]],
+["Natureza","Que relação o projeto tem com a natureza do lugar?","Natureza pode ser ativo, tema e renda ao mesmo tempo.","Ex.: mapear jaqueiras e fazer produto.","Outro ex.: plantar horta com as crianças.",[["Usar frutas/plantas do território",["natureza","jaca","comida"]],["Horta e plantio coletivo",["natureza","educacao"]],["Cuidar de praça/rio/mata",["natureza","territorio"]],["Tema das oficinas e da arte",["natureza","cultura"]],["Nenhuma por enquanto",["sem-natureza"]]]],
+["Produto","Que produto concreto sai da intervenção?","Produto visível ajuda a vender, mostrar e prestar contas.","Ex.: caderninho feito pelas crianças.","Outro ex.: doce e farinha de jaca.",[["Publicação/caderninho/zine",["memoria","educacao"]],["Comida/produto alimentício",["comida","renda"]],["Arte: mural, exposição, show",["cultura","rua"]],["Artesanato/objeto para vender",["artesanato","renda"]],["Serviço: oficina, curso, consultoria",["educacao","renda"]]]],
+["Formato","Qual formato combina com o momento?","Formato certo para a equipe e o recurso de hoje.","Ex.: oficina semanal pequena.","Outro ex.: festival de um dia.",[["Oficina contínua",["educacao","continuidade"]],["Feira/evento periódico",["comercio","festa"]],["Festival/edição grande",["festa","publico"]],["Mutirão de transformação do espaço",["rua","espaco"]],["Formação/curso com certificado",["educacao","fomento"]]]],
+["Tempo","Em quanto tempo querem ver o primeiro resultado?","Prazo realista protege a equipe do desânimo.","Ex.: primeira edição em 60 dias.","Outro ex.: resultado de renda em 6 meses.",[["Até 30 dias",["rapido"]],["1 a 3 meses",["continuidade"]],["6 meses",["continuidade"]],["1 ano, construção longa",["continuidade","fomento"]]]],
+["Governança","Quem cuida do dinheiro e das contas?","Transparência combinada antes evita conflito depois.","Ex.: tesoureira e planilha aberta ao coletivo.","Outro ex.: associação parceira administra.",[["Pessoa do coletivo, contas abertas",["gestao","governanca"]],["Associação/instituição parceira",["parceria","gestao"]],["Ainda não definimos",["gestao","risco"]]]],
+["Remuneração","Como artistas e equipe serão pagos?","Remuneração é parte do fomento, não favor.","Ex.: cachê por edição para cada artista.","Outro ex.: bolsa mensal para educadores.",[["Cachê por atividade",["renda","cultura"]],["Bolsa/ajuda mensal",["continuidade","renda"]],["Parte das vendas",["comercio","renda"]],["Voluntário por enquanto",["risco","equipe"]]]],
+["Circulação","Como o dinheiro circula no território?","Comprar de quem é do lugar multiplica o recurso.","Ex.: lanche, gráfica e som do bairro.","Outro ex.: prêmio da batalha vira vale no comércio local.",[["Comprar insumos no comércio local",["comercio","circulacao"]],["Contratar gente do território",["renda","circulacao"]],["Vale/prêmio gasto no bairro",["comercio","circulacao"]],["Ainda não pensamos",["mapeamento"]]]],
+["Digital","Que uso o digital tem no projeto?","Digital a serviço do território, sem depender só dele.","Ex.: Instagram divulga e vende.","Outro ex.: mapa online dos ativos.",[["Divulgação e vendas online",["digital","comercio"]],["Mapa/registro digital do território",["digital","mapeamento","registro"]],["Formação online",["digital","educacao"]],["Pouco uso, foco presencial",["publico"]]]],
+["Educação","Que aprendizado a intervenção deixa?","Aprendizado que fica quando o evento acaba.","Ex.: crianças aprendem grafite e leitura.","Outro ex.: adultos aprendem a precificar.",[["Arte e cultura para crianças/jovens",["educacao","criancas"]],["Trabalho e renda para adultos",["educacao","renda"]],["Memória e identidade do lugar",["educacao","memoria"]],["Gestão para o coletivo",["educacao","gestao"]]]],
+["Segurança","Como cuidam da segurança de quem participa?","Cuidado pensado antes: iluminação, horário, rede de apoio.","Ex.: evento de dia, com equipe identificada.","Outro ex.: acordo com moradores da rua.",[["Horário e local seguros",["risco","publico"]],["Equipe identificada e rede de apoio",["equipe","rede"]],["Acordo com a comunidade",["governanca","territorio"]],["Precisamos planejar",["risco","mapeamento"]]]],
+["Sonho","Se der muito certo, como fica em 2 anos?","Sonho nomeado orienta as escolhas de hoje.","Ex.: sede própria e equipe remunerada.","Outro ex.: festival reconhecido na cidade.",[["Sede e equipe remunerada",["espaco","continuidade","renda"]],["Referência cultural da região",["cultura","publico"]],["Rede de coletivos fortalecida",["rede","parceria"]],["Renda estável para muitas famílias",["renda","comercio"]]]],
+["Prioridade","Qual é a prioridade número um agora?","Uma prioridade clara decide o primeiro passo do plano.","Ex.: fazer a primeira edição e registrar tudo.","Outro ex.: captar recurso para 6 meses.",[["Fazer a primeira edição",["rapido","publico"]],["Captar recurso",["fomento"]],["Organizar equipe e governança",["governanca","equipe"]],["Mapear ativos e escutar",["mapeamento","escuta"]],["Gerar renda já",["renda","comercio"]]]],
+["Devolutiva","Como vocês devolvem o resultado ao território?","Devolutiva fecha o ciclo da CAT: o território vê, avalia e decide o próximo passo.","Ex.: mostra pública com os números e as fotos.","Outro ex.: roda final com moradores e parceiros.",[["Mostra/apresentação pública",["publico","registro"]],["Roda de avaliação com moradores",["escuta","governanca"]],["Relatório simples compartilhado",["registro","gestao"]],["Post e vídeo nas redes",["digital","registro"]]]]
+];
+/* Banco de modelos-matriz: combinação honesta frente x linguagem x formato */
+const FRENTES=[["Renda e trabalho local",["renda","trabalho","comercio"]],["Cultura e identidade",["cultura","memoria"]],["Crianças e juventude",["criancas","juventude","educacao"]],["Mulheres protagonistas",["mulheres","governanca"]],["Natureza e alimentação",["natureza","comida","jaca"]],["Espaço público vivo",["rua","espaco","publico"]],["Memória e patrimônio",["memoria","territorio"]],["Comércio e circulação",["comercio","circulacao"]],["Formação e gestão",["educacao","gestao","fomento"]],["Rede e parcerias",["rede","parceria"]],["Comunicação e registro",["digital","registro","mapeamento"]]];
+const LINGUAGENS=[["Hip hop (rima, grafite, dança)",["hiphop","juventude"]],["Música e festa popular",["musica","festa"]],["Feira de comida e produtos",["comida","comercio"]],["Artesanato e manualidades",["artesanato","renda"]],["Teatro, poesia e contação",["teatro","memoria"]],["Foto, vídeo e redes",["digital"]],["Oficina educativa",["educacao"]],["Mutirão e obra coletiva",["rua","espaco"]],["Produto da natureza — Feito de Jaca",["jaca","comida","renda"]]];
+const FORMATOS=[["oficina contínua semanal",["continuidade","educacao"],1800],["feira/evento mensal",["festa","comercio"],3500],["festival/edição grande",["festa","publico"],12000],["circuito por vários pontos",["circulacao","territorio"],6000]];
+function gerarModelos(){const out=[];FRENTES.forEach(f=>LINGUAGENS.forEach(l=>FORMATOS.forEach(fo=>{out.push({id:"m"+out.length,nome:f[0]+" — "+l[0]+" em "+fo[0],frente:f[0],linguagem:l[0],formato:fo[0],tags:[...new Set([...f[1],...l[1],...fo[1]])],custoExemplo:fo[2]})})));return out}
+const MODELOS=gerarModelos();
+function tagsRespostas(answers){const t={};Object.entries(answers||{}).forEach(([i,oi])=>{const q=Q[+i];if(q&&q[5][oi])q[5][oi][1].forEach(x=>t[x]=(t[x]||0)+1)});return t}
+function pontuar(modelo,answers){const t=tagsRespostas(answers);let s=0;const motivos=[];modelo.tags.forEach(x=>{if(t[x]){s+=t[x];motivos.push(x)}});return{score:s,motivos}}
+function recomendar(answers,n){return MODELOS.map(m=>({...m,...pontuar(m,answers)})).sort((a,b)=>b.score-a.score).slice(0,n||9)}
+function respostasTexto(answers){return Object.entries(answers||{}).sort((a,b)=>a[0]-b[0]).map(([i,oi])=>Q[+i]?{tema:Q[+i][0],pergunta:Q[+i][1],resposta:Q[+i][5][oi]?Q[+i][5][oi][0]:""}:null).filter(Boolean)}
+function respPorTema(answers,tema){const r=respostasTexto(answers).find(x=>x.tema===tema);return r?r.resposta:"a definir na escuta"}
+function fmtData(d){return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function montarPlano(modelo,answers){
+ const pub=respPorTema(answers,"Público"),ativo=respPorTema(answers,"Ativos"),risco=respPorTema(answers,"Riscos"),parc=respPorTema(answers,"Parcerias"),prio=respPorTema(answers,"Prioridade");
+ const hoje=new Date();const dia=n=>{const d=new Date(hoje);d.setDate(d.getDate()+n);return fmtData(d)};
+ const custo=modelo.custoExemplo||3500;
+ return{modelo,objetivo:"Realizar "+modelo.nome.toLowerCase()+" fortalecendo "+ativo.toLowerCase()+", com decisão do território e registro padronizado para virar proposta financiável.",
+ passos:["Escuta e memória: roda com moradores e registro das histórias e prioridades (prioridade declarada: "+prio+").","Mapeamento de ativos: listar pessoas, espaços, comércios, saberes e natureza do território.","Desenho da intervenção: formato "+modelo.formato+", linguagem "+modelo.linguagem+", público primeiro: "+pub+".","Parcerias e recursos: fechar apoios ("+parc+") e orçamento com compras no comércio local.","Primeira edição com registro completo: fotos, lista de presença, custos e depoimentos.","Avaliação e devolutiva: apresentar resultados ao território e ajustar a próxima edição.","Proposta de fomento contínuo: transformar registro e indicadores em pedido de financiamento de 6 a 12 meses."],
+ canvas:[["Parceiros-chave",parc+" + comércio local + coletivos do território."],["Atividades-chave","Escuta, mapeamento, "+modelo.linguagem.toLowerCase()+", registro e devolutiva."],["Recursos-chave",ativo+"; equipe local; espaço; equipamentos básicos."],["Proposta de valor","Cultura e renda circulando no território, com protagonismo de quem mora nele. Autonomia não é autossuficiência: é decisão local com fomento."],["Relacionamento","Assembleia/roda de decisão, WhatsApp do território e devolutiva pública."],["Canais","Presencial no território, redes sociais e comércio local como ponto de divulgação."],["Segmentos de público",pub+" primeiro; depois famílias e território inteiro."],["Estrutura de custos","Equipe/artistas remunerados, material, alimentação, transporte, comunicação e registro. Exemplo por edição: R$ "+custo.toLocaleString("pt-BR")+" (valor de referência, ajustar ao território)."],["Fontes de receita","Fomento público/privado contínuo, venda de produtos/serviços, apoio do comércio local. Sem promessa de renda: meta é circulação local registrada."]],
+ swot:{forcas:["Ativo declarado: "+ativo,"Linguagem com identidade: "+modelo.linguagem,"Decisão no território (governança local)"],fraquezas:["Risco/lacuna declarada: "+risco,"Registro e indicadores ainda em construção","Dependência de recurso pontual se não houver fomento contínuo"],oportunidades:["Parcerias possíveis: "+parc,"Editais e fomento à cultura/economia criativa","Comércio local como patrocinador e canal de venda"],ameacas:["Financiamento curto que quebra a continuidade","Cansaço de equipe pequena sem remuneração","Clima/insegurança em espaço aberto"]},
+ checklist:[["Fazer roda de escuta e registrar prioridades",7],["Mapear ativos: pessoas, espaços, comércios, natureza",14],["Definir data, local e responsáveis da primeira edição",21],["Fechar parcerias e apoios do comércio local",28],["Montar orçamento detalhado e forma de pagamento da equipe",35],["Divulgar no WhatsApp, redes e cartazes no comércio",42],["Realizar a primeira edição com registro completo",49],["Avaliar com indicadores e fazer devolutiva ao território",56],["Escrever proposta de fomento contínuo com os registros",70]].map(([t,n])=>({tarefa:t,prazo:dia(n)})),
+ orcamento:[["Remuneração de artistas/equipe local",Math.round(custo*.45)],["Material e insumos (comprar no território)",Math.round(custo*.2)],["Alimentação da equipe e participantes",Math.round(custo*.12)],["Transporte e logística",Math.round(custo*.08)],["Comunicação: cartaz, faixa, redes",Math.round(custo*.07)],["Registro: foto, vídeo, impressão",Math.round(custo*.05)],["Reserva para imprevistos",Math.round(custo*.03)]],
+ indicadores:[["Participantes por edição","lista de presença","crescer com qualidade, sem meta inventada"],["Renda circulando no território","soma de cachês + compras locais","registrar valor real por edição"],["Produtos/obras geradas","contagem e foto","1 produto visível por ciclo"],["Parcerias ativas","acordos registrados","manter e ampliar"],["Satisfação/devolutiva","roda de avaliação","decisão do território registrada"]]}}
+function gerarPropostasIA(answers){
+ const top=Object.entries(tagsRespostas(answers)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const base=recomendar(answers,12);
+ const picks=[base[0],base[4]||base[1],base[8]||base[2]].filter(Boolean);
+ return picks.map((m,i)=>({id:"ia"+Date.now()+"-"+i,nome:"Proposta nova "+(i+1)+": "+m.frente+" com "+m.linguagem.toLowerCase(),frente:m.frente,linguagem:m.linguagem,formato:m.formato,tags:m.tags,custoExemplo:m.custoExemplo,justificativa:"Combina suas respostas mais fortes ("+top.slice(0,4).join(", ")+") com o formato "+m.formato+". Só entra no plano se você aprovar."}))}
+
+/* Interface */
+let atual="inicio";
+function go(t){atual=t;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="sec-"+t));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));render();window.scrollTo({top:0})}
+function planoAtual(){return state.selected?montarPlano(state.selected,state.answers):null}
+function semPlano(el,titulo){el.innerHTML='<div class="card"><h3>'+titulo+'</h3><p class="mut">Escolha um modelo recomendado (ou aprove uma proposta nova) e esta tela é gerada na hora, a partir das suas respostas.</p><div class="row"><button class="btn" onclick="go(\'modelos\')">Ver modelos recomendados</button><button class="btn ghost" onclick="go(\'perguntas\')">Responder perguntas</button></div></div>'}
+function render(){
+ const nResp=Object.keys(state.answers).length;
+ /* Início */
+ $("sec-inicio").innerHTML='<div class="hero"><h2>Cartografia Afetiva Territorial</h2><p>Escuta → registro → indicadores → proposta financiável → fomento contínuo → continuidade, remuneração e circulação local. Padroniza registro e indicadores; nunca a curadoria nem a prioridade do território.</p><p><span class="tag">'+Q.length+' perguntas</span><span class="tag m">'+MODELOS.length+' modelos-matriz</span><span class="tag">'+nResp+' respostas salvas neste aparelho</span></p><div class="row"><button class="btn" onclick="go(\'perguntas\')">'+(nResp?"Continuar perguntas":"Começar pelas perguntas")+'</button><button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button></div></div>'
+ +'<div class="grid">'+TOPICS.slice(1).map(([t,n])=>'<button class="tile" onclick="go(\''+t+'\')"><b>'+n+'</b><span>'+({perguntas:"Uma por página, com exemplos",modelos:"Recomendados pelo cruzamento",plano:"Passo a passo da implementação",canvas:"9 blocos do modelo",swot:"Forças, fraquezas, oportunidades, ameaças",checklist:"Tarefas datadas e marcáveis",orcamento:"Custos de exemplo por edição",indicadores:"Como saber que deu certo",perguntar:"Assistente guiado das suas respostas"}[t])+'</span></button>').join("")+'</div>'
+ +'<div class="card"><h3>Como funciona</h3><ul><li>Responda o que souber — pode pular e voltar.</li><li>O cruzamento recomenda modelos do banco de '+MODELOS.length+' ('+FRENTES.length+' frentes × '+LINGUAGENS.length+' linguagens × '+FORMATOS.length+' formatos).</li><li>Escolher um modelo gera Plano, Canvas, SWOT, Checklist, Orçamento e Indicadores.</li><li>Tudo fica salvo neste aparelho (localStorage), sem cadastro.</li></ul></div>';
+ /* Perguntas */
+ const i=Math.min(state.qi,Q.length-1),q=Q[i],sel=state.answers[i];
+ $("sec-perguntas").innerHTML='<div class="card"><div class="row" style="margin:0 0 10px"><span class="mut small">Pergunta '+(i+1)+' de '+Q.length+' · '+nResp+' respondidas</span></div><div class="progress"><i style="width:'+Math.round((i+1)/Q.length*100)+'%"></i></div>'
+ +'<p class="qtopic">'+esc(q[0])+'</p><h3 class="qtitle">'+esc(q[1])+'</h3><div class="help"><b>O que se pede:</b> '+esc(q[2])+'<br>'+esc(q[3])+'<br>'+esc(q[4])+'</div>'
+ +q[5].map((o,oi)=>'<button class="opt'+(sel===oi?" sel":"")+'" onclick="responder('+i+','+oi+')">'+esc(o[0])+'</button>').join("")
+ +'<div class="row"><button class="btn ghost" '+(i===0?"disabled":"")+' onclick="navQ(-1)">← Anterior</button><button class="btn ghost" onclick="navQ(1)">Pular</button><button class="btn" onclick="navQ(1)">Próxima →</button></div>'
+ +(nResp>=5?'<div class="row"><button class="btn mag" onclick="go(\'modelos\')">Ver modelos recomendados ('+nResp+' respostas)</button></div>':"")
+ +'</div>';
+ /* Modelos */
+ const recs=recomendar(state.answers,9);
+ $("sec-modelos").innerHTML='<div class="card"><h3>Modelos recomendados</h3><p class="mut">Cruzamento das suas '+nResp+' respostas com o banco de '+MODELOS.length+' modelos-matriz. Preços são exemplo de custo por edição, sem promessa de renda.</p></div>'
+ +(nResp===0?'<div class="notice">Você ainda não respondeu. A lista abaixo é geral; responda algumas perguntas para o cruzamento ficar preciso.</div>':"")
+ +recs.map(m=>'<div class="card"><span class="tag">'+esc(m.frente)+'</span><span class="tag m">'+esc(m.formato)+'</span><h3>'+esc(m.nome)+'</h3><p class="mut">Combina com suas respostas em: <b>'+esc(m.motivos.join(", ")||"—")+'</b> · <span class="score">força do cruzamento: '+m.score+'</span><br>Custo de exemplo por edição: R$ '+m.custoExemplo.toLocaleString("pt-BR")+'</p><div class="row"><button class="btn" onclick="escolher(\''+m.id+'\')">Escolher e gerar plano completo</button></div></div>').join("")
+ +'<div class="card"><h3>Propostas novas da IA</h3><p class="mut">Proposta não aprovada fica fora da recomendação. Ao aprovar, a implementação completa abre na hora.</p><div class="row"><button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button>'+(state.proposals.length?'<button class="btn ghost" onclick="excluirTodas()">Excluir todas as não aprovadas</button>':"")+'</div></div>'
+ +state.proposals.map(p=>'<div class="card"><span class="tag m">não aprovada</span><h3>'+esc(p.nome)+'</h3><p class="mut">'+esc(p.justificativa)+'</p><div class="row"><button class="btn" onclick="aprovar(\''+p.id+'\')">Aprovar e gerar plano, Canvas e SWOT</button><button class="btn ghost" onclick="excluirProposta(\''+p.id+'\')">Excluir</button></div></div>').join("");
+ /* Plano / Canvas / SWOT / Checklist / Orçamento / Indicadores */
+ const plano=planoAtual();
+ if(!plano){["plano","canvas","swot","checklist","orcamento","indicadores"].forEach(t=>semPlano($("sec-"+t),TOPICS.find(x=>x[0]===t)[1]))}
+ else{
+  $("sec-plano").innerHTML='<div class="card"><span class="tag">plano</span><h3>'+esc(plano.modelo.nome)+'</h3><p class="mut">'+esc(plano.objetivo)+'</p><ol>'+plano.passos.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><div class="row"><button class="btn" onclick="copiarPlano()">Copiar plano em texto</button><button class="btn mag" onclick="whatsPlano()">Compartilhar no WhatsApp</button></div><p class="mut small" id="copiado"></p></div>'
+  +'<div class="grid">'+[["canvas","Canvas"],["swot","SWOT"],["checklist","Checklist"],["orcamento","Orçamento"],["indicadores","Indicadores"]].map(([t,n])=>'<button class="tile" onclick="go(\''+t+'\')"><b>'+n+'</b><span>Abrir '+n.toLowerCase()+' deste plano</span></button>').join("")+'</div>';
+  $("sec-canvas").innerHTML='<div class="card"><h3>Canvas — '+esc(plano.modelo.nome)+'</h3><div class="canvas">'+plano.canvas.map(([t,d])=>'<div class="bloco"><h4>'+esc(t)+'</h4><p>'+esc(d)+'</p></div>').join("")+'</div></div>';
+  const sw=[["Forças (dentro)",plano.swot.forcas,"O que o território já tem e sustenta o plano."],["Fraquezas (dentro)",plano.swot.fraquezas,"O que falta dentro e precisa de cuidado ou formação."],["Oportunidades (fora)",plano.swot.oportunidades,"O que o entorno oferece: parceiros, editais, comércio."],["Ameaças (fora)",plano.swot.ameacas,"O que pode atrapalhar vindo de fora; planejar prevenção."]];
+  $("sec-swot").innerHTML='<div class="card"><h3>SWOT — '+esc(plano.modelo.nome)+'</h3><div class="swot">'+sw.map(([t,itens,ex])=>'<div class="bloco"><h4>'+t+'</h4><p>'+ex+'</p><ul>'+itens.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'</div></div>';
+  const feitos=plano.checklist.filter((c,ci)=>state.checks[ci]).length;
+  $("sec-checklist").innerHTML='<div class="card"><h3>Checklist de implementação</h3><p class="mut">'+feitos+' de '+plano.checklist.length+' tarefas feitas. Prazos a partir de hoje; ajuste com o coletivo.</p><div class="progress"><i style="width:'+Math.round(feitos/plano.checklist.length*100)+'%"></i></div></div>'
+  +plano.checklist.map((c,ci)=>'<label class="check'+(state.checks[ci]?" done":"")+'"><input type="checkbox" '+(state.checks[ci]?"checked":"")+' onchange="toggleCheck('+ci+',this.checked)"><span>'+esc(c.tarefa)+'<small>prazo sugerido: '+c.prazo+'</small></span></label>').join("");
+  const total=plano.orcamento.reduce((s,o)=>s+o[1],0);
+  $("sec-orcamento").innerHTML='<div class="card"><h3>Orçamento de exemplo por edição</h3><p class="mut">Valores de referência para o formato '+esc(plano.modelo.formato)+'. Ajuste aos preços reais do território; comprar e contratar local faz o dinheiro circular.</p><table><tr><th>Item</th><th>Valor</th></tr>'+plano.orcamento.map(([n,v])=>'<tr><td>'+esc(n)+'</td><td>R$ '+v.toLocaleString("pt-BR")+'</td></tr>').join("")+'<tr><th>Total</th><th>R$ '+total.toLocaleString("pt-BR")+'</th></tr></table></div>';
+  $("sec-indicadores").innerHTML='<div class="card"><h3>Indicadores acordados</h3><p class="mut">Registrar do mesmo jeito em toda edição: é isso que vira proposta financiável.</p><table><tr><th>Indicador</th><th>Como registrar</th><th>Leitura</th></tr>'+plano.indicadores.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</table></div>';
+ }
+ /* Perguntar */
+ $("sec-perguntar").innerHTML='<div class="card"><h3>Perguntar</h3><p class="mut">Assistente guiado: responde a partir das suas respostas e do plano escolhido, neste aparelho. Limite honesto: nesta versão pública não há IA externa conectada — para análise nova, fale com a Prin no Muse.</p><div class="chat">'+state.chat.map(m=>'<div class="'+m.quem+'">'+esc(m.texto)+'</div>').join("")+'</div><textarea id="pergunta" placeholder="Ex.: qual o próximo passo? como captar recurso? o que é o SWOT?"></textarea><div class="row"><button class="btn" onclick="perguntar()">Perguntar</button></div></div>';
+}
+function responder(i,oi){state.answers[i]=oi;save();render()}
+function navQ(d){state.qi=Math.max(0,Math.min(Q.length-1,state.qi+d));save();if(state.qi===Q.length-1&&d>0&&Object.keys(state.answers).length>=5){/* fica na última */}render()}
+function escolher(id){const m=MODELOS.find(x=>x.id===id);if(m){state.selected=m;state.checks={};save();go("plano")}}
+function gerarPropostas(){state.proposals=gerarPropostasIA(state.answers);save();go("modelos")}
+function aprovar(id){const p=state.proposals.find(x=>x.id===id);if(!p)return;state.approved.push(p);state.proposals=state.proposals.filter(x=>x.id!==id);state.selected=p;state.checks={};save();go("plano")}
+function excluirProposta(id){state.proposals=state.proposals.filter(x=>x.id!==id);save();render()}
+function excluirTodas(){state.proposals=[];save();render()}
+function toggleCheck(ci,v){state.checks[ci]=v;save();render()}
+function textoPlano(){const p=planoAtual();if(!p)return"";return "CAT — "+p.modelo.nome+"\n\nObjetivo: "+p.objetivo+"\n\nPlano:\n"+p.passos.map((s,i)=>(i+1)+". "+s).join("\n")+"\n\nCanvas:\n"+p.canvas.map(([t,d])=>"- "+t+": "+d).join("\n")+"\n\nChecklist:\n"+p.checklist.map(c=>"[ ] "+c.tarefa+" ("+c.prazo+")").join("\n")+"\n\nOrçamento de exemplo: R$ "+p.orcamento.reduce((s,o)=>s+o[1],0).toLocaleString("pt-BR")+" por edição\n\nIndicadores: "+p.indicadores.map(i=>i[0]).join("; ")}
+function copiarPlano(){const t=textoPlano();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{const e=$("copiado");if(e)e.textContent="Plano copiado. Cole onde quiser."})}
+function whatsPlano(){window.open("https://wa.me/?text="+encodeURIComponent(textoPlano()),"_blank")}
+function responderAssistente(txt){
+ const t=txt.toLowerCase(),p=planoAtual(),recs=recomendar(state.answers,3);
+ if(/próximo passo|proximo passo|começ|comec/.test(t))return p?"Seu plano atual é “"+p.modelo.nome+"”. Primeiro passo: "+p.passos[0]:"Responda as perguntas e escolha um modelo em Modelos; o plano gera o passo a passo. Prioridade que você declarou: "+respPorTema(state.answers,"Prioridade")+".";
+ if(/captar|edital|fomento|recurso|dinheiro/.test(t))return "Na CAT, fomento bom é contínuo: registre escuta, participantes, custos e renda circulando em toda edição e transforme em proposta de 6 a 12 meses. Padroniza registro e indicadores, nunca a curadoria do território. Veja Orçamento e Indicadores do seu plano.";
+ if(/swot/.test(t))return p?"Seu SWOT: forças — "+p.swot.forcas.join("; ")+". Ameaça principal: "+p.swot.ameacas[0]+". Abra a aba SWOT para os 4 quadrantes explicados.":"Escolha um modelo primeiro; o SWOT é gerado das suas respostas (forças e fraquezas de dentro, oportunidades e ameaças de fora).";
+ if(/canvas/.test(t))return "Canvas são os 9 blocos do modelo: parceiros, atividades, recursos, proposta de valor, relacionamento, canais, público, custos e receita. Abra a aba Canvas do seu plano.";
+ if(/jaca/.test(t))return "Feito de Jaca: mapear jaqueiras, colher com segurança, transformar em produto (doce, farinha, prato), oficina de beneficiamento e venda local, registrando renda de quem produz. Está no banco como linguagem “Produto da natureza — Feito de Jaca”.";
+ if(/modelo|recomend/.test(t))return "Pelo cruzamento das suas respostas, os modelos mais fortes agora: "+recs.map(m=>m.nome+" (força "+m.score+")").join(" · ")+". Abra Modelos para escolher.";
+ if(/renda|vender|preço|preco/.test(t))return "Renda sem promessa: venda local, oficina paga e compras no comércio do território fazem circular. Registre o valor real por edição — esse registro é o argumento para fomento contínuo.";
+ return "Posso ajudar com: próximo passo, captar recurso, SWOT, Canvas, Feito de Jaca, modelos recomendados e renda. Suas respostas até agora: "+Object.keys(state.answers).length+" de "+Q.length+(p?"; plano atual: "+p.modelo.nome:"; nenhum plano escolhido ainda")+"."}
+function perguntar(){const el=$("pergunta");const txt=(el.value||"").trim();if(!txt)return;state.chat.push({quem:"me",texto:txt},{quem:"bot",texto:responderAssistente(txt)});save();render()}
+function init(){
+ $("nav").innerHTML=TOPICS.map(([t,n])=>'<button data-t="'+t+'" onclick="go(\''+t+'\')">'+n+'</button>').join("");
+ go("inicio");
+}
+if(typeof document!=="undefined"&&document.getElementById&&document.getElementById("nav"))init();
+if(typeof module!=="undefined"&&module.exports)module.exports={Q,MODELOS,FRENTES,LINGUAGENS,FORMATOS,recomendar,montarPlano,gerarPropostasIA,responderAssistente,TOPICS};
+
+</script>
+</body>
+</html>
