@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAT — Cartografia Afetiva Territorial</title>
-<meta name="description" content="Aplicativo CAT: perguntas, modelos de intervenção, plano, Canvas, SWOT, checklist, orçamento e indicadores.">
+<meta name="description" content="Aplicativo CAT com IA: perguntas, modelos de intervenção, plano, Canvas, SWOT, checklist, orçamento e indicadores.">
 <style>
 :root{--bg:#050505;--card:#111;--card2:#181818;--txt:#f2f2f2;--mut:#b8c4b8;--neon:#39ff6a;--mag:#ff2ea6;--line:#2a2a2a;--warn:#ffd23f}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:100%;overflow-x:hidden}
@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}td,t
 .check{display:flex;gap:11px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;line-height:1.4}
 .check input{width:22px;height:22px;accent-color:var(--neon);flex:0 0 auto}.check.done span{text-decoration:line-through;color:var(--mut)}
 .check small{display:block;color:var(--mag);font-weight:700;margin-top:3px}
-input[type=text],textarea,select{width:100%;background:#0d0d0d;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
+input[type=text],input[type=password],textarea,select{width:100%;background:#0d0d0d;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
 textarea{min-height:90px;resize:vertical}
 .chat div{border-radius:13px;padding:12px;margin:9px 0;line-height:1.5}.chat .me{background:#122b18;margin-left:12%}.chat .bot{background:var(--card2);margin-right:12%}
 .notice{border:1px solid var(--warn);color:#ffe9a3;border-radius:12px;padding:12px;line-height:1.45;background:#1a1605}
@@ -58,7 +58,7 @@ footer button{flex:1}
 </head>
 <body>
 <header>
-  <div class="brand"><h1>CAT <span>· Intervenção Certa</span></h1><small>app</small></div>
+  <div class="brand"><h1>CAT <span>· Intervenção Certa</span></h1><label class="small">🌐 <select id="langSel" aria-label="Language / Idioma" onchange="setLang(this.value)" style="width:auto;padding:7px 9px"><option value="pt">Português</option><option value="es">Español</option><option value="en">English</option></select></label></div>
   <nav id="nav" aria-label="Tópicos do CAT"></nav>
 </header>
 <main>
@@ -72,20 +72,33 @@ footer button{flex:1}
   <section id="sec-orcamento"></section>
   <section id="sec-indicadores"></section>
   <section id="sec-perguntar"></section>
+  <section id="sec-ia"></section>
 </main>
 <footer>
-  <button class="btn ghost" onclick="go('perguntas')">Perguntas</button>
-  <button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button>
-  <button class="btn" onclick="go('plano')">Plano</button>
+  <button class="btn ghost" id="foot-q" onclick="go('perguntas')">Perguntas</button>
+  <button class="btn mag" id="foot-ai" data-ai onclick="gerarPropostas()">IA gerar novo plano</button>
+  <button class="btn" id="foot-plan" onclick="go('plano')">Plano</button>
 </footer>
+<script src="https://js.puter.com/v2/"></script>
 <script>
 "use strict";
-const TOPICS=[["inicio","Início"],["perguntas","Perguntas"],["modelos","Modelos"],["plano","Plano"],["canvas","Canvas"],["swot","SWOT"],["checklist","Checklist"],["orcamento","Orçamento"],["indicadores","Indicadores"],["perguntar","Perguntar"]];
+const TOPICS=[["inicio","Início"],["perguntas","Perguntas"],["modelos","Modelos"],["plano","Plano"],["canvas","Canvas"],["swot","SWOT"],["checklist","Checklist"],["orcamento","Orçamento"],["indicadores","Indicadores"],["perguntar","Perguntar à IA"],["ia","IA: provedor e chave"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("cat-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("cat-"+k,JSON.stringify(v))}catch(e){}}};
-let state={answers:store.get("answers",{}),qi:store.get("qi",0),selected:store.get("selected",null),checks:store.get("checks",{}),proposals:store.get("proposals",[]),approved:store.get("approved",[]),chat:store.get("chat",[])};
-function save(){store.set("answers",state.answers);store.set("qi",state.qi);store.set("selected",state.selected);store.set("checks",state.checks);store.set("proposals",state.proposals);store.set("approved",state.approved);store.set("chat",state.chat)}
+/* Idioma da interface: detecta o navegador (PT/ES/EN), seletor no topo.
+   A IA responde no idioma da pergunta; sem pergunta clara, no idioma da interface. */
+function detectLang(){const l=(typeof navigator!=="undefined"&&navigator.language||"pt").toLowerCase();return l.startsWith("es")?"es":l.startsWith("en")?"en":"pt"}
+let LANG=["pt","es","en"].includes(store.get("lang",""))?store.get("lang",""):detectLang();
+const I18N={
+ pt:{topics:{inicio:"Início",perguntas:"Perguntas",modelos:"Modelos",plano:"Plano",canvas:"Canvas",swot:"SWOT",checklist:"Checklist",orcamento:"Orçamento",indicadores:"Indicadores",perguntar:"Perguntar à IA",ia:"IA: provedor e chave"},hero:"Escuta → registro → indicadores → proposta financiável → fomento contínuo → continuidade, remuneração e circulação local. Padroniza registro e indicadores; nunca a curadoria nem a prioridade do território.",start:"Começar pelas perguntas",cont:"Continuar perguntas",aiPlan:"IA gerar novo plano",ask:"Perguntar à IA",provider:"IA: provedor e chave",active:"ativo",how:"Como funciona",useNoLogin:"Usar sem login (limite 45s)",usePuter:"Usar IA para todo mundo (Puter)",placeholder:"Ex.: qual o próximo passo? como captar recurso? critique meu plano",langName:"português brasileiro neutro"},
+ es:{topics:{inicio:"Inicio",perguntas:"Preguntas",modelos:"Modelos",plano:"Plan",canvas:"Canvas",swot:"SWOT",checklist:"Lista de tareas",orcamento:"Presupuesto",indicadores:"Indicadores",perguntar:"Preguntar a la IA",ia:"IA: proveedor y clave"},hero:"Escucha → registro → indicadores → propuesta financiable → financiamiento continuo → continuidad, remuneración y circulación local. Estandariza registro e indicadores; nunca la curaduría ni la prioridad del territorio.",start:"Empezar por las preguntas",cont:"Continuar preguntas",aiPlan:"IA: generar un plan nuevo",ask:"Preguntar a la IA",provider:"IA: proveedor y clave",active:"activo",how:"Cómo funciona",useNoLogin:"Usar sin iniciar sesión (límite 45 s)",usePuter:"Usar IA para todo el mundo (Puter)",placeholder:"Ej.: ¿cuál es el próximo paso? ¿cómo conseguir recursos? critica mi plan",langName:"español"},
+ en:{topics:{inicio:"Home",perguntas:"Questions",modelos:"Models",plano:"Plan",canvas:"Canvas",swot:"SWOT",checklist:"Checklist",orcamento:"Budget",indicadores:"Indicators",perguntar:"Ask the AI",ia:"AI: provider and key"},hero:"Listening → records → indicators → a fundable proposal → continuous funding → continuity, pay and local circulation. Standardize records and indicators; never curation or the territory's priorities.",start:"Start with the questions",cont:"Continue questions",aiPlan:"AI: generate a new plan",ask:"Ask the AI",provider:"AI: provider and key",active:"active",how:"How it works",useNoLogin:"Use without login (45s limit)",usePuter:"Use AI for everyone (Puter)",placeholder:"E.g.: what is the next step? how do we raise funds? critique my plan",langName:"English"}};
+const t=k=>I18N[LANG][k]||I18N.pt[k]||k;
+const topicName=x=>(I18N[LANG].topics[x]||x);
+function setLang(l){if(!I18N[l])return;LANG=l;store.set("lang",l);if(typeof document!=="undefined"){document.documentElement.lang=l==="pt"?"pt-BR":l;const sel=$("langSel");if(sel)sel.value=l;renderNav();render()}}
+let state={answers:store.get("answers",{}),qi:store.get("qi",0),selected:store.get("selected",null),checks:store.get("checks",{}),proposals:store.get("proposals",[]),approved:store.get("approved",[]),chat:store.get("chat",[]),aiReview:store.get("aiReview",null),aiNotice:""};
+function save(){store.set("answers",state.answers);store.set("qi",state.qi);store.set("selected",state.selected);store.set("checks",state.checks);store.set("proposals",state.proposals);store.set("approved",state.approved);store.set("chat",state.chat);store.set("aiReview",state.aiReview)}
 /* 42 perguntas: [tema, pergunta, o que se pede, exemplo, segundo exemplo, [[opção,tags],...]] */
 const Q=[
 ["Território","Onde a intervenção vai acontecer?","O lugar principal ajuda a pensar circulação, segurança e parcerias.","Ex.: praça do bairro, aos sábados.","Outro ex.: quintal de um coletivo, toda semana.",[["Praça ou rua do bairro",["rua","publico"]],["Escola, CRAS ou equipamento público",["parceria","publico"]],["Espaço do próprio coletivo",["espaco","autonomia"]],["Vários pontos do território",["circulacao","territorio"]],["Online e presencial",["digital","circulacao"]]]],
@@ -160,6 +173,175 @@ function gerarPropostasIA(answers){
  const picks=[base[0],base[4]||base[1],base[8]||base[2]].filter(Boolean);
  return picks.map((m,i)=>({id:"ia"+Date.now()+"-"+i,nome:"Proposta nova "+(i+1)+": "+m.frente+" com "+m.linguagem.toLowerCase(),frente:m.frente,linguagem:m.linguagem,formato:m.formato,tags:m.tags,custoExemplo:m.custoExemplo,justificativa:"Combina suas respostas mais fortes ("+top.slice(0,4).join(", ")+") com o formato "+m.formato+". Só entra no plano se você aprovar."}))}
 
+/* ===== IA real: escolha de provedor =====
+   Padrão público: Puter.js (user-pays): cada pessoa autentica a conta
+   Puter gratuita dela quando o serviço pedir; sem chave/cartão nosso.
+   Alternativa imediata: Pollinations Classic, grátis sem chave/cadastro
+   (POST https://text.pollinations.ai/openai, sem Authorization;
+   limite ~1 chamada/45s e teto diário por rede).
+   Alternativas com chave própria do usuário, salva SÓ no localStorage
+   deste aparelho e enviada apenas à API do provedor escolhido:
+   Google Gemini, Groq, OpenRouter e DeepSeek (este exige saldo).
+   Com chave própria não há trava artificial de 45s.
+   O resto do app funciona offline; só as funções de IA precisam de internet. */
+const IA_ESPERA_MS=45000;
+const IA_PROVEDORES={
+ puter:{nome:"IA para todo mundo (Puter, login grátis da própria pessoa)",modelo:"gpt-5-nano",chave:false,puter:true,
+  desc:"Para várias pessoas e países, sem cada pessoa precisar de chave: ao usar a IA, o Puter pode pedir login gratuito da própria pessoa (conta dela, sem cartão nosso). Se o popup de login for bloqueado, permita popups deste site ou use a alternativa sem login abaixo."},
+ pollinations:{nome:"Grátis sem chave (Pollinations)",modelo:"openai",chave:false,
+  desc:"Alternativa imediata sem login e sem chave. Limite do serviço gratuito: 1 chamada a cada 45 segundos e teto diário por rede."},
+ gemini:{nome:"Google Gemini (chave própria gratuita)",modelo:"gemini-2.5-flash",chave:true,
+  desc:"Chave gratuita do Google AI Studio. Sem a trava de 45s; vale a cota gratuita da sua chave."},
+ groq:{nome:"Groq (chave própria gratuita)",modelo:"llama-3.3-70b-versatile",chave:true,
+  desc:"Chave gratuita da Groq, respostas rápidas. Sem a trava de 45s; vale o limite gratuito da sua chave."},
+ openrouter:{nome:"OpenRouter (chave própria)",modelo:"meta-llama/llama-3.3-70b-instruct:free",chave:true,
+  desc:"Chave do OpenRouter; modelo gratuito (:free) configurável abaixo. Sem a trava de 45s."},
+ deepseek:{nome:"DeepSeek (chave própria, exige saldo)",modelo:"deepseek-chat",chave:true,
+  desc:"Chave do DeepSeek. Atenção: exige saldo pago na conta; sem saldo a API recusa."}};
+let aiBusy=false,lastAiCallMem=0,aiConfigMsg="";
+function iaProvedor(){if(!store.get("aiProviderPublicV1",false)){store.set("aiProvider","puter");store.set("aiProviderPublicV1",true)}const v=store.get("aiProvider","puter");return IA_PROVEDORES[v]?v:"puter"}
+function iaChave(prov){const k=store.get("aiKeys",{});return (k&&k[prov])||""}
+function iaModelo(prov){if(prov==="openrouter")return store.get("aiModelOpenRouter","")||IA_PROVEDORES.openrouter.modelo;return IA_PROVEDORES[prov].modelo}
+function iaProvedorNome(){return IA_PROVEDORES[iaProvedor()].nome}
+function iaEsperaRestante(){if(iaProvedor()!=="pollinations")return 0;const last=Math.max(store.get("lastAiCall",0),lastAiCallMem);return Math.max(0,IA_ESPERA_MS-(Date.now()-last))}
+function setAiBusy(v){aiBusy=v;if(typeof document!=="undefined"&&document.querySelectorAll)document.querySelectorAll("[data-ai]").forEach(b=>{b.disabled=v;b.style.opacity=v?.55:""})}
+function contextoCAT(){
+ const resp=respostasTexto(state.answers).map(r=>r.tema+": "+r.resposta).join("; ");
+ const p=planoAtual();
+ let ctx="Respostas do coletivo ("+Object.keys(state.answers).length+"/"+Q.length+"): "+(resp||"nenhuma ainda")+".";
+ if(p)ctx+=" Plano atual: "+p.modelo.nome+". Objetivo: "+p.objetivo+" Passos: "+p.passos.join(" | ")+" SWOT forças: "+p.swot.forcas.join("; ")+". Fraquezas: "+p.swot.fraquezas.join("; ")+". Oportunidades: "+p.swot.oportunidades.join("; ")+". Ameaças: "+p.swot.ameacas.join("; ")+". Orçamento exemplo: R$ "+p.orcamento.reduce((a,o)=>a+o[1],0)+"/edição.";
+ return ctx.slice(0,6000)}
+function iaSistema(){return "Você é a IA do aplicativo CAT (Cartografia Afetiva Territorial), de Marlon Melo. Tese: favela não precisa de tutela, precisa de investimento em economia criativa; escuta, memória e ativos culturais viram registro, indicadores e proposta financiável; fomento contínuo público e privado com governança comunitária; autonomia não é autossuficiência; padroniza registro e indicadores, nunca curadoria nem prioridade do território. Responda em português brasileiro neutro, direto e prático, sem inventar dados do território: use só o contexto dado e nomeie lacunas. Nunca prometa renda nem aprovação em edital. IDIOMA: responda sempre no idioma da pergunta da pessoa (português, espanhol, inglês ou outro); se não houver pergunta clara, responda em "+t("langName")+"."}
+function iaErroHttp(prov,status,txt){
+ let detalhe="";try{const j=JSON.parse(txt);detalhe=(j.error&&j.error.message)||j.message||""}catch(e){}
+ const nome=IA_PROVEDORES[prov].nome;
+ if(prov==="pollinations"&&(status===402||status===429||/limit/i.test(txt)))
+  return Object.assign(new Error("Limite da IA gratuita atingido nesta rede por hoje (reseta à meia-noite UTC). Tente mais tarde, em outra rede, ou use uma chave própria gratuita (Gemini/Groq) em “IA: provedor e chave”."),{code:"limit"});
+ if(status===401||status===403)
+  return Object.assign(new Error("Chave recusada pelo "+nome+" ("+status+"). Confira se colou a chave inteira, sem espaços"+(prov==="deepseek"?", e se há saldo na conta":"")+"."+(detalhe?" Detalhe: "+detalhe:"")),{code:"auth"});
+ if(status===402)
+  return Object.assign(new Error("Sem saldo/crédito no "+nome+" (402)."+(prov==="deepseek"?" O DeepSeek exige saldo pago.":"")+(detalhe?" Detalhe: "+detalhe:"")),{code:"saldo"});
+ if(status===429)
+  return Object.assign(new Error("Limite de uso do "+nome+" atingido por agora (429). Aguarde um pouco e tente de novo."+(detalhe?" Detalhe: "+detalhe:"")),{code:"limit"});
+ if(status===404)
+  return Object.assign(new Error("Modelo não encontrado no "+nome+" (404): "+iaModelo(prov)+". Confira o nome do modelo."+(detalhe?" Detalhe: "+detalhe:"")),{code:"modelo"});
+ return Object.assign(new Error("O "+nome+" respondeu com erro ("+status+"). Tente de novo em alguns instantes."+(detalhe?" Detalhe: "+detalhe:"")),{code:"http"})}
+async function iaFetch(prov,url,opts){
+ const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),90000):null;
+ let r;
+ try{r=await fetch(url,Object.assign({},opts,{signal:ctrl?ctrl.signal:undefined}))}
+ catch(e){
+  if(timer)clearTimeout(timer);
+  if(e&&e.name==="AbortError")throw Object.assign(new Error("A IA ("+IA_PROVEDORES[prov].nome+") demorou demais e a chamada foi cancelada. Tente de novo."),{code:"timeout"});
+  throw Object.assign(new Error("Sem conexão com a IA ("+IA_PROVEDORES[prov].nome+"). Confira a internet; o resto do CAT segue funcionando offline."),{code:"network"})}
+ if(timer)clearTimeout(timer);
+ const txt=await r.text();
+ if(!r.ok)throw iaErroHttp(prov,r.status,txt);
+ return txt}
+function iaTextoOpenAI(txt){
+ let out="";try{const j=JSON.parse(txt);out=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||j.text||j.response||""}catch(e){out=txt}
+ return String(out).trim()}
+function iaTextoPuter(resp){
+ if(resp==null)return"";
+ if(typeof resp==="string")return resp.trim();
+ const c=resp.message&&resp.message.content;
+ if(typeof c==="string")return c.trim();
+ if(Array.isArray(c))return c.map(x=>typeof x==="string"?x:(x&&x.text)||"").join("").trim();
+ if(typeof resp.text==="string")return resp.text.trim();
+ if(typeof resp.content==="string")return resp.content.trim();
+ try{const str=String(resp);return str&&str!=="[object Object]"?str.trim():""}catch(e){return""}}
+async function chamarPuter(prompt){
+ const puter=(typeof window!=="undefined"&&window.puter)||(typeof globalThis!=="undefined"&&globalThis.puter);
+ if(!puter||!puter.ai||typeof puter.ai.chat!=="function")
+  throw Object.assign(new Error("A IA para todo mundo (Puter) não carregou neste navegador (script bloqueado ou sem internet). Toque em “Usar sem login (limite 45s)” para usar a alternativa imediata, ou recarregue a página."),{code:"puter-load"});
+ let timer;
+ try{
+  const resp=await Promise.race([
+   puter.ai.chat(iaSistema()+"\n\n"+prompt,{model:iaModelo("puter")}),
+   new Promise((_,rej)=>{timer=setTimeout(()=>rej(Object.assign(new Error("timeout"),{code:"timeout"})),90000)})]);
+  const out=iaTextoPuter(resp);
+  if(!out)throw Object.assign(new Error("A IA (Puter) devolveu resposta vazia. Tente de novo ou use “Usar sem login (limite 45s)”.") ,{code:"empty"});
+  return out;
+ }catch(e){
+  if(e&&(e.code==="empty"))throw e;
+  if(e&&e.code==="timeout")throw Object.assign(new Error("A IA (Puter) demorou demais. Se abriu uma janela de login, conclua o login gratuito; ou toque em “Usar sem login (limite 45s)”.") ,{code:"timeout"});
+  const msg=String((e&&e.message)||e||"");
+  if(/popup|blocked|auth|login|sign|unauthor|permission|cancel/i.test(msg))
+   throw Object.assign(new Error("Login do Puter não concluído ou popup bloqueado. Permita popups deste site e tente de novo — o login é gratuito, da sua própria conta, sem cartão. Sem querer logar? Toque em “Usar sem login (limite 45s)”.") ,{code:"puter-auth"});
+  throw Object.assign(new Error("A IA para todo mundo (Puter) falhou agora"+(msg?": "+msg:"")+". Tente de novo ou toque em “Usar sem login (limite 45s)” para a alternativa imediata.") ,{code:"puter"});
+ }finally{if(timer)clearTimeout(timer)}}
+async function chamarIA(promptUsuario){
+ if(aiBusy)throw Object.assign(new Error("Já há uma chamada de IA em andamento. Aguarde terminar."),{code:"busy"});
+ const prov=iaProvedor(),prompt=promptUsuario.slice(0,14000);
+ if(prov==="pollinations"){
+  const espera=iaEsperaRestante();
+  if(espera>0)throw Object.assign(new Error("A IA gratuita sem chave aceita 1 chamada a cada 45 segundos. Aguarde "+Math.ceil(espera/1000)+"s — ou use uma chave própria gratuita (Gemini/Groq) em “IA: provedor e chave” (IA para todo mundo/Puter ou chave própria gratuita) para tirar essa espera."),{code:"wait",secs:Math.ceil(espera/1000)});
+ }else if(IA_PROVEDORES[prov].chave&&!iaChave(prov)){
+  throw Object.assign(new Error("Falta a chave do "+IA_PROVEDORES[prov].nome+". Cole sua chave em “IA: provedor e chave” ou volte para a IA para todo mundo (Puter) / sem login."),{code:"sem-chave"})}
+ setAiBusy(true);
+ if(prov==="pollinations"){lastAiCallMem=Date.now();store.set("lastAiCall",lastAiCallMem)}
+ try{
+  let out="";
+  if(prov==="puter"){out=await chamarPuter(prompt)}
+  else if(prov==="gemini"){
+   const txt=await iaFetch(prov,"https://generativelanguage.googleapis.com/v1beta/models/"+iaModelo(prov)+":generateContent",{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":iaChave(prov)},
+    body:JSON.stringify({systemInstruction:{parts:[{text:iaSistema()}]},contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:1200}})});
+   try{const j=JSON.parse(txt);const c=j.candidates&&j.candidates[0];out=((c&&c.content&&c.content.parts)||[]).map(x=>x.text||"").join("")}catch(e){out=""}
+   out=String(out).trim();
+  }else{
+   const conf={
+    pollinations:{url:"https://text.pollinations.ai/openai",headers:{"Content-Type":"application/json"}},
+    groq:{url:"https://api.groq.com/openai/v1/chat/completions",headers:{"Content-Type":"application/json","Authorization":"Bearer "+iaChave(prov)}},
+    openrouter:{url:"https://openrouter.ai/api/v1/chat/completions",headers:{"Content-Type":"application/json","Authorization":"Bearer "+iaChave(prov),"X-Title":"CAT — Cartografia Afetiva Territorial"}},
+    deepseek:{url:"https://api.deepseek.com/chat/completions",headers:{"Content-Type":"application/json","Authorization":"Bearer "+iaChave(prov)}}}[prov];
+   const txt=await iaFetch(prov,conf.url,{method:"POST",headers:conf.headers,
+    body:JSON.stringify({model:iaModelo(prov),messages:[{role:"system",content:iaSistema()},{role:"user",content:prompt}],max_tokens:1200})});
+   out=iaTextoOpenAI(txt);
+  }
+  if(!out)throw Object.assign(new Error("A IA ("+IA_PROVEDORES[prov].nome+") devolveu resposta vazia. Tente de novo."),{code:"empty"});
+  return out;
+ }finally{setAiBusy(false)}}
+/* Configuração de provedor/chave (só neste aparelho) */
+function iaSetProvedor(prov){if(!IA_PROVEDORES[prov])return;store.set("aiProvider",prov);aiConfigMsg="Provedor ativo: "+IA_PROVEDORES[prov].nome+(IA_PROVEDORES[prov].chave&&!iaChave(prov)?" — falta colar a chave abaixo.":"");render()}
+function iaSalvarChave(prov){
+ const el=$("chave-"+prov);const v=el?(el.value||"").trim():"";
+ if(!v){aiConfigMsg="Cole a chave do "+IA_PROVEDORES[prov].nome+" antes de salvar.";render();return}
+ const k=store.get("aiKeys",{});k[prov]=v;store.set("aiKeys",k);
+ if(prov==="openrouter"){const m=$("modelo-openrouter");store.set("aiModelOpenRouter",m?(m.value||"").trim():"")}
+ store.set("aiProvider",prov);
+ aiConfigMsg="Chave do "+IA_PROVEDORES[prov].nome+" salva só neste aparelho e provedor ativado. Toque em “Testar chave”.";
+ render()}
+function iaApagarChave(prov){
+ const k=store.get("aiKeys",{});delete k[prov];store.set("aiKeys",k);
+ if(iaProvedor()===prov)store.set("aiProvider","puter");
+ aiConfigMsg="Chave do "+IA_PROVEDORES[prov].nome+" apagada deste aparelho."+(iaProvedor()==="puter"?" Voltou para a IA para todo mundo (Puter).":"");
+ render()}
+async function iaTestar(){
+ const prov=iaProvedor();
+ aiConfigMsg="Testando "+IA_PROVEDORES[prov].nome+"…";render();
+ try{const r=await chamarIA("Responda só: OK");aiConfigMsg="✅ "+IA_PROVEDORES[prov].nome+" respondeu: "+r.slice(0,80)}
+ catch(e){aiConfigMsg="⚠️ "+e.message}
+ render()}
+function iaAvisoPrivacidade(){
+ const prov=iaProvedor();
+ if(prov==="puter")return "IA para todo mundo (Puter): feita para várias pessoas e países, sem cada pessoa precisar de chave. Ao usar Perguntar à IA, gerar plano ou IA revisora, o Puter pode pedir login gratuito da sua própria conta (sem cartão) e suas perguntas e respostas do CAT são enviadas ao serviço de IA. Não envie dados pessoais sensíveis. Não quer logar? Toque em “Usar sem login (limite 45s)”.";
+ if(prov==="pollinations")return "IA real e gratuita neste app (Pollinations, sem cadastro): ao usar Perguntar à IA, gerar plano ou IA revisora, suas perguntas e respostas do CAT são enviadas a esse serviço. Não envie dados pessoais sensíveis. Limite gratuito: 1 chamada a cada 45 segundos e teto diário por rede. Quer tirar a espera? Use uma chave própria gratuita do Google Gemini ou da Groq em “IA: provedor e chave”.";
+ return "IA ativa: "+IA_PROVEDORES[prov].nome+" (modelo "+iaModelo(prov)+"), com a sua chave salva só neste aparelho. Suas perguntas e respostas do CAT são enviadas direto à API desse provedor. Não envie dados pessoais sensíveis."}
+function parsePropostasIA(texto){
+ const ini=texto.indexOf("["),fim=texto.lastIndexOf("]");
+ if(ini<0||fim<=ini)return[];
+ let arr;try{arr=JSON.parse(texto.slice(ini,fim+1))}catch(e){return[]}
+ if(!Array.isArray(arr))return[];
+ const topTags=Object.entries(tagsRespostas(state.answers)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ return arr.filter(x=>x&&x.nome).slice(0,3).map((x,i)=>({id:"ia"+Date.now()+"-"+i,fonte:"IA",
+  nome:String(x.nome).slice(0,140),frente:String(x.frente||"Proposta da IA").slice(0,80),
+  linguagem:String(x.linguagem||"a definir com o território").slice(0,80),
+  formato:String(x.formato||"edição piloto").slice(0,80),
+  custoExemplo:Math.max(300,Math.min(50000,parseInt(x.custoExemplo)||3500)),
+  tags:topTags,justificativa:String(x.justificativa||"Proposta gerada pela IA a partir das suas respostas.").slice(0,600)+" Só entra no plano se você aprovar."}))}
+
 /* Interface */
 let atual="inicio";
 function go(t){atual=t;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="sec-"+t));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));render();window.scrollTo({top:0})}
@@ -168,9 +350,11 @@ function semPlano(el,titulo){el.innerHTML='<div class="card"><h3>'+titulo+'</h3>
 function render(){
  const nResp=Object.keys(state.answers).length;
  /* Início */
- $("sec-inicio").innerHTML='<div class="hero"><h2>Cartografia Afetiva Territorial</h2><p>Escuta → registro → indicadores → proposta financiável → fomento contínuo → continuidade, remuneração e circulação local. Padroniza registro e indicadores; nunca a curadoria nem a prioridade do território.</p><p><span class="tag">'+Q.length+' perguntas</span><span class="tag m">'+MODELOS.length+' modelos-matriz</span><span class="tag">'+nResp+' respostas salvas neste aparelho</span></p><div class="row"><button class="btn" onclick="go(\'perguntas\')">'+(nResp?"Continuar perguntas":"Começar pelas perguntas")+'</button><button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button></div></div>'
- +'<div class="grid">'+TOPICS.slice(1).map(([t,n])=>'<button class="tile" onclick="go(\''+t+'\')"><b>'+n+'</b><span>'+({perguntas:"Uma por página, com exemplos",modelos:"Recomendados pelo cruzamento",plano:"Passo a passo da implementação",canvas:"9 blocos do modelo",swot:"Forças, fraquezas, oportunidades, ameaças",checklist:"Tarefas datadas e marcáveis",orcamento:"Custos de exemplo por edição",indicadores:"Como saber que deu certo",perguntar:"Assistente guiado das suas respostas"}[t])+'</span></button>').join("")+'</div>'
- +'<div class="card"><h3>Como funciona</h3><ul><li>Responda o que souber — pode pular e voltar.</li><li>O cruzamento recomenda modelos do banco de '+MODELOS.length+' ('+FRENTES.length+' frentes × '+LINGUAGENS.length+' linguagens × '+FORMATOS.length+' formatos).</li><li>Escolher um modelo gera Plano, Canvas, SWOT, Checklist, Orçamento e Indicadores.</li><li>Tudo fica salvo neste aparelho (localStorage), sem cadastro.</li></ul></div>';
+ $("sec-inicio").innerHTML='<div class="hero"><h2>Cartografia Afetiva Territorial</h2><p>'+esc(t("hero"))+'</p><p><span class="tag">'+Q.length+' perguntas</span><span class="tag m">'+MODELOS.length+' modelos-matriz</span><span class="tag">'+nResp+' respostas salvas neste aparelho</span></p><div class="row"><button class="btn" onclick="go(\'perguntas\')">'+esc(nResp?t("cont"):t("start"))+'</button><button class="btn mag" data-ai onclick="gerarPropostas()">'+esc(t("aiPlan"))+'</button></div></div>'
+ +'<div class="grid">'+TOPICS.slice(1).map(([tt,n])=>'<button class="tile" onclick="go(\''+tt+'\')"><b>'+esc(topicName(tt))+'</b><span>'+({perguntas:"Uma por página, com exemplos",modelos:"Recomendados pelo cruzamento",plano:"Passo a passo da implementação",canvas:"9 blocos do modelo",swot:"Forças, fraquezas, oportunidades, ameaças",checklist:"Tarefas datadas e marcáveis",orcamento:"Custos de exemplo por edição",indicadores:"Como saber que deu certo",perguntar:"IA real com o contexto do seu plano",ia:"Puter para todo mundo, sem login, Gemini, Groq, OpenRouter, DeepSeek"}[tt])+'</span></button>').join("")+'</div>'
+ +'<div class="notice">'+esc(iaAvisoPrivacidade())+'</div>'
+ +'<div class="row"><button class="btn ghost" onclick="go(\'ia\')">'+esc(t("provider"))+' — '+esc(t("active"))+': '+esc(iaProvedorNome())+'</button></div>'
+ +'<div class="card"><h3>'+esc(t("how"))+'</h3><ul><li>Responda o que souber — pode pular e voltar.</li><li>O cruzamento recomenda modelos do banco de '+MODELOS.length+' ('+FRENTES.length+' frentes × '+LINGUAGENS.length+' linguagens × '+FORMATOS.length+' formatos).</li><li>Escolher um modelo gera Plano, Canvas, SWOT, Checklist, Orçamento e Indicadores.</li><li>Tudo fica salvo neste aparelho (localStorage), sem cadastro.</li></ul></div>';
  /* Perguntas */
  const i=Math.min(state.qi,Q.length-1),q=Q[i],sel=state.answers[i];
  $("sec-perguntas").innerHTML='<div class="card"><div class="row" style="margin:0 0 10px"><span class="mut small">Pergunta '+(i+1)+' de '+Q.length+' · '+nResp+' respondidas</span></div><div class="progress"><i style="width:'+Math.round((i+1)/Q.length*100)+'%"></i></div>'
@@ -182,15 +366,18 @@ function render(){
  /* Modelos */
  const recs=recomendar(state.answers,9);
  $("sec-modelos").innerHTML='<div class="card"><h3>Modelos recomendados</h3><p class="mut">Cruzamento das suas '+nResp+' respostas com o banco de '+MODELOS.length+' modelos-matriz. Preços são exemplo de custo por edição, sem promessa de renda.</p></div>'
+ +(state.aiNotice?'<div class="notice">'+esc(state.aiNotice)+'</div>':"")
  +(nResp===0?'<div class="notice">Você ainda não respondeu. A lista abaixo é geral; responda algumas perguntas para o cruzamento ficar preciso.</div>':"")
  +recs.map(m=>'<div class="card"><span class="tag">'+esc(m.frente)+'</span><span class="tag m">'+esc(m.formato)+'</span><h3>'+esc(m.nome)+'</h3><p class="mut">Combina com suas respostas em: <b>'+esc(m.motivos.join(", ")||"—")+'</b> · <span class="score">força do cruzamento: '+m.score+'</span><br>Custo de exemplo por edição: R$ '+m.custoExemplo.toLocaleString("pt-BR")+'</p><div class="row"><button class="btn" onclick="escolher(\''+m.id+'\')">Escolher e gerar plano completo</button></div></div>').join("")
- +'<div class="card"><h3>Propostas novas da IA</h3><p class="mut">Proposta não aprovada fica fora da recomendação. Ao aprovar, a implementação completa abre na hora.</p><div class="row"><button class="btn mag" onclick="gerarPropostas()">IA gerar novo plano</button>'+(state.proposals.length?'<button class="btn ghost" onclick="excluirTodas()">Excluir todas as não aprovadas</button>':"")+'</div></div>'
- +state.proposals.map(p=>'<div class="card"><span class="tag m">não aprovada</span><h3>'+esc(p.nome)+'</h3><p class="mut">'+esc(p.justificativa)+'</p><div class="row"><button class="btn" onclick="aprovar(\''+p.id+'\')">Aprovar e gerar plano, Canvas e SWOT</button><button class="btn ghost" onclick="excluirProposta(\''+p.id+'\')">Excluir</button></div></div>').join("");
+ +'<div class="card"><h3>Propostas novas da IA</h3><p class="mut">Proposta não aprovada fica fora da recomendação. Ao aprovar, a implementação completa abre na hora.</p><div class="row"><button class="btn mag" data-ai onclick="gerarPropostas()">IA gerar novo plano</button>'+(state.proposals.length?'<button class="btn ghost" onclick="excluirTodas()">Excluir todas as não aprovadas</button>':"")+'</div></div>'
+ +state.proposals.map(p=>'<div class="card"><span class="tag m">não aprovada</span>'+(p.fonte?'<span class="tag">gerada pela IA</span>':'')+'<h3>'+esc(p.nome)+'</h3><p class="mut">'+esc(p.justificativa)+'</p><div class="row"><button class="btn" onclick="aprovar(\''+p.id+'\')">Aprovar e gerar plano, Canvas e SWOT</button><button class="btn ghost" onclick="excluirProposta(\''+p.id+'\')">Excluir</button></div></div>').join("");
  /* Plano / Canvas / SWOT / Checklist / Orçamento / Indicadores */
  const plano=planoAtual();
- if(!plano){["plano","canvas","swot","checklist","orcamento","indicadores"].forEach(t=>semPlano($("sec-"+t),TOPICS.find(x=>x[0]===t)[1]))}
+ if(!plano){["plano","canvas","swot","checklist","orcamento","indicadores"].forEach(t=>semPlano($("sec-"+t),topicName(t)))}
  else{
   $("sec-plano").innerHTML='<div class="card"><span class="tag">plano</span><h3>'+esc(plano.modelo.nome)+'</h3><p class="mut">'+esc(plano.objetivo)+'</p><ol>'+plano.passos.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><div class="row"><button class="btn" onclick="copiarPlano()">Copiar plano em texto</button><button class="btn mag" onclick="whatsPlano()">Compartilhar no WhatsApp</button></div><p class="mut small" id="copiado"></p></div>'
+  +'<div class="card"><h3>IA revisora</h3><p class="mut">A IA audita este plano e o SWOT: aponta falhas, contradições e lacunas, sem inventar dados do território.</p><div class="row"><button class="btn mag" data-ai onclick="revisarComIA()">IA revisar plano e SWOT</button></div>'
+  +(state.aiReview&&state.aiReview.modelo===plano.modelo.nome?'<p class="mut small">Revisão de '+esc(state.aiReview.quando)+':</p><div class="help">'+esc(state.aiReview.texto).replace(/\n/g,"<br>")+'</div>':"")+'</div>'
   +'<div class="grid">'+[["canvas","Canvas"],["swot","SWOT"],["checklist","Checklist"],["orcamento","Orçamento"],["indicadores","Indicadores"]].map(([t,n])=>'<button class="tile" onclick="go(\''+t+'\')"><b>'+n+'</b><span>Abrir '+n.toLowerCase()+' deste plano</span></button>').join("")+'</div>';
   $("sec-canvas").innerHTML='<div class="card"><h3>Canvas — '+esc(plano.modelo.nome)+'</h3><div class="canvas">'+plano.canvas.map(([t,d])=>'<div class="bloco"><h4>'+esc(t)+'</h4><p>'+esc(d)+'</p></div>').join("")+'</div></div>';
   const sw=[["Forças (dentro)",plano.swot.forcas,"O que o território já tem e sustenta o plano."],["Fraquezas (dentro)",plano.swot.fraquezas,"O que falta dentro e precisa de cuidado ou formação."],["Oportunidades (fora)",plano.swot.oportunidades,"O que o entorno oferece: parceiros, editais, comércio."],["Ameaças (fora)",plano.swot.ameacas,"O que pode atrapalhar vindo de fora; planejar prevenção."]];
@@ -203,12 +390,42 @@ function render(){
   $("sec-indicadores").innerHTML='<div class="card"><h3>Indicadores acordados</h3><p class="mut">Registrar do mesmo jeito em toda edição: é isso que vira proposta financiável.</p><table><tr><th>Indicador</th><th>Como registrar</th><th>Leitura</th></tr>'+plano.indicadores.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</table></div>';
  }
  /* Perguntar */
- $("sec-perguntar").innerHTML='<div class="card"><h3>Perguntar</h3><p class="mut">Assistente guiado: responde a partir das suas respostas e do plano escolhido, neste aparelho. Limite honesto: nesta versão pública não há IA externa conectada — para análise nova, fale com a Prin no Muse.</p><div class="chat">'+state.chat.map(m=>'<div class="'+m.quem+'">'+esc(m.texto)+'</div>').join("")+'</div><textarea id="pergunta" placeholder="Ex.: qual o próximo passo? como captar recurso? o que é o SWOT?"></textarea><div class="row"><button class="btn" onclick="perguntar()">Perguntar</button></div></div>';
+ $("sec-perguntar").innerHTML='<div class="card"><h3>'+esc(t("ask"))+'</h3><p class="mut">'+esc(iaAvisoPrivacidade())+'</p><div class="row" style="margin:0 0 6px"><button class="btn ghost" onclick="go(\'ia\')">'+esc(t("provider"))+' — '+esc(t("active"))+': '+esc(iaProvedorNome())+'</button></div><div class="chat">'+state.chat.map(m=>'<div class="'+m.quem+'">'+esc(m.texto).replace(/\n/g,"<br>")+'</div>').join("")+'</div><textarea id="pergunta" placeholder="'+esc(t("placeholder"))+'"></textarea><div class="row"><button class="btn" data-ai onclick="perguntar()">'+esc(t("ask"))+'</button>'+(iaProvedor()==="puter"?'<button class="btn ghost" onclick="iaSetProvedor(\'pollinations\')">'+esc(t("useNoLogin"))+'</button>':iaProvedor()==="pollinations"?'<button class="btn ghost" onclick="iaSetProvedor(\'puter\')">'+esc(t("usePuter"))+'</button>':"")+'</div></div>';
+ /* IA: provedor e chave */
+ const provAtivo=iaProvedor();
+ const cardProv=(id,extra)=>{const P=IA_PROVEDORES[id];const tem=!!iaChave(id);
+  return '<div class="card"><span class="tag'+(provAtivo===id?"":" m")+'">'+(provAtivo===id?"provedor ativo":(P.puter?"login grátis":P.chave?(tem?"chave salva":"sem chave"):"sem login"))+'</span><h3>'+esc(P.nome)+'</h3><p class="mut">'+esc(P.desc)+'<br>Modelo: <b>'+esc(iaModelo(id))+'</b></p>'+(extra||"")
+  +(P.chave?'<label class="mut small">Sua chave (fica só neste aparelho)</label><input type="password" id="chave-'+id+'" autocomplete="off" placeholder="'+(tem?"Chave já salva — cole outra para trocar":"Cole sua chave aqui")+'">'
+   +(id==="openrouter"?'<label class="mut small">Modelo gratuito (:free)</label><input type="text" id="modelo-openrouter" value="'+esc(iaModelo(id))+'">':"")
+   +'<div class="row"><button class="btn" onclick="iaSalvarChave(\''+id+'\')">Salvar chave e ativar</button>'
+   +(tem?'<button class="btn ghost" onclick="iaApagarChave(\''+id+'\')">Apagar chave</button>':"")+'</div>'
+   :'<div class="row"><button class="btn" onclick="iaSetProvedor(\''+id+'\')">'+(id==="puter"?esc(t("usePuter")):esc(t("useNoLogin")))+'</button></div>')
+  +'</div>'};
+ $("sec-ia").innerHTML='<div class="card"><h3>'+esc(t("provider"))+'</h3><p class="mut">Provedor ativo: <b>'+esc(iaProvedorNome())+'</b>. A chave que você colar fica salva <b>só neste aparelho</b> (localStorage) e é enviada apenas à API do provedor escolhido — nunca para outro lugar. Não cole sua chave em conversa nenhuma, só aqui.</p>'
+ +(aiConfigMsg?'<div class="notice">'+esc(aiConfigMsg)+'</div>':"")
+ +'<div class="row"><button class="btn mag" data-ai onclick="iaTestar()">Testar IA / chave</button></div></div>'
+ +cardProv("puter")
+ +cardProv("pollinations")
+ +cardProv("gemini",'<div class="help"><b>Chave grátis do Gemini, passo a passo:</b><br>1. Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com sua conta Google.<br>2. Toque em “Create API key” (criar chave).<br>3. Copie a chave e cole no campo abaixo. Sem cartão.</div>')
+ +cardProv("groq",'<div class="help"><b>Chave grátis da Groq, passo a passo:</b><br>1. Abra <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> e crie a conta grátis.<br>2. Toque em “Create API Key”.<br>3. Copie a chave (começa com gsk_) e cole abaixo. Sem cartão.</div>')
+ +cardProv("openrouter",'<div class="help">Chave em <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Use um modelo terminado em <b>:free</b> para não gastar crédito.</div>')
+ +cardProv("deepseek",'<div class="help">Chave em <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a>. Exige saldo pago na conta do DeepSeek; sem saldo, a IA recusa.</div>');
 }
 function responder(i,oi){state.answers[i]=oi;save();render()}
 function navQ(d){state.qi=Math.max(0,Math.min(Q.length-1,state.qi+d));save();if(state.qi===Q.length-1&&d>0&&Object.keys(state.answers).length>=5){/* fica na última */}render()}
 function escolher(id){const m=MODELOS.find(x=>x.id===id);if(m){state.selected=m;state.checks={};save();go("plano")}}
-function gerarPropostas(){state.proposals=gerarPropostasIA(state.answers);save();go("modelos")}
+async function gerarPropostas(){
+ state.aiNotice="IA gerando 3 propostas novas a partir das suas respostas… (pode levar alguns segundos)";go("modelos");
+ try{
+  const prompt="Contexto CAT: "+contextoCAT()+"\n\nCrie 3 propostas NOVAS de intervenção cultural/territorial, diferentes entre si e viáveis para a equipe e os recursos declarados. Responda SOMENTE com um array JSON válido, sem texto fora dele, neste formato: [{\"nome\":\"...\",\"frente\":\"...\",\"linguagem\":\"...\",\"formato\":\"...\",\"custoExemplo\":3500,\"justificativa\":\"por que combina com as respostas e qual o primeiro passo\"}]. custoExemplo é custo estimado por edição em reais, sem promessa de renda. Escreva os textos das propostas em "+t("langName")+" (idioma da interface), salvo se as respostas estiverem claramente em outro idioma.";
+  const props=parsePropostasIA(await chamarIA(prompt));
+  if(!props.length)throw Object.assign(new Error("A IA respondeu, mas não consegui ler as propostas. Tente de novo."),{code:"parse"});
+  state.proposals=props;state.aiNotice="3 propostas geradas pela IA. Não aprovadas ficam fora da recomendação; aprovar gera a implementação completa.";
+ }catch(e){
+  state.proposals=gerarPropostasIA(state.answers);
+  state.aiNotice="⚠️ "+e.message+" Mostrando propostas do gerador local (sem IA), combinando suas respostas com o banco de modelos.";
+ }
+ save();render()}
 function aprovar(id){const p=state.proposals.find(x=>x.id===id);if(!p)return;state.approved.push(p);state.proposals=state.proposals.filter(x=>x.id!==id);state.selected=p;state.checks={};save();go("plano")}
 function excluirProposta(id){state.proposals=state.proposals.filter(x=>x.id!==id);save();render()}
 function excluirTodas(){state.proposals=[];save();render()}
@@ -226,13 +443,36 @@ function responderAssistente(txt){
  if(/modelo|recomend/.test(t))return "Pelo cruzamento das suas respostas, os modelos mais fortes agora: "+recs.map(m=>m.nome+" (força "+m.score+")").join(" · ")+". Abra Modelos para escolher.";
  if(/renda|vender|preço|preco/.test(t))return "Renda sem promessa: venda local, oficina paga e compras no comércio do território fazem circular. Registre o valor real por edição — esse registro é o argumento para fomento contínuo.";
  return "Posso ajudar com: próximo passo, captar recurso, SWOT, Canvas, Feito de Jaca, modelos recomendados e renda. Suas respostas até agora: "+Object.keys(state.answers).length+" de "+Q.length+(p?"; plano atual: "+p.modelo.nome:"; nenhum plano escolhido ainda")+"."}
-function perguntar(){const el=$("pergunta");const txt=(el.value||"").trim();if(!txt)return;state.chat.push({quem:"me",texto:txt},{quem:"bot",texto:responderAssistente(txt)});save();render()}
-function init(){
- $("nav").innerHTML=TOPICS.map(([t,n])=>'<button data-t="'+t+'" onclick="go(\''+t+'\')">'+n+'</button>').join("");
- go("inicio");
+async function revisarComIA(){
+ const p=planoAtual();if(!p)return;
+ state.aiReview={modelo:p.modelo.nome,quando:"agora",texto:"IA revisando plano e SWOT…"};save();render();
+ try{
+  const texto=await chamarIA("Contexto CAT: "+contextoCAT()+"\n\nAudite este plano e SWOT como revisora crítica e construtiva. Aponte: 1) falhas e contradições; 2) lacunas (o que falta saber do território); 3) riscos de continuidade, remuneração e circulação local; 4) 3 correções concretas e executáveis. Não invente dados; onde faltar informação, diga o que perguntar ao território. Máximo de 400 palavras. Responda em "+t("langName")+".");
+  state.aiReview={modelo:p.modelo.nome,quando:new Date().toLocaleString("pt-BR"),texto};
+ }catch(e){state.aiReview={modelo:p.modelo.nome,quando:new Date().toLocaleString("pt-BR"),texto:"⚠️ "+e.message}}
+ save();render()}
+async function perguntar(){
+ const el=$("pergunta");const txt=(el.value||"").trim();if(!txt)return;
+ state.chat.push({quem:"me",texto:txt},{quem:"bot",texto:"IA pensando…"});save();render();
+ const idx=state.chat.length-1;
+ try{
+  const hist=state.chat.slice(-6,-2).map(m=>(m.quem==="me"?"Usuário: ":"IA: ")+m.texto).join("\n");
+  state.chat[idx].texto=await chamarIA("Contexto CAT: "+contextoCAT()+(hist?"\n\nConversa recente:\n"+hist:"")+"\n\nPergunta: "+txt+"\n\nResponda de forma prática e curta (até 300 palavras), ligada ao contexto. Responda no idioma da pergunta.");
+ }catch(e){
+  state.chat[idx].texto="⚠️ "+e.message+"\n\n[Assistente local, sem IA] "+responderAssistente(txt);
+ }
+ save();render()}
+function renderNav(){
+ if(typeof document==="undefined"||!$("nav"))return;
+ $("nav").innerHTML=TOPICS.map(([tt,n])=>'<button data-t="'+tt+'" onclick="go(\''+tt+'\')">'+esc(topicName(tt))+'</button>').join("");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===atual));
+ const fq=$("foot-q"),fa=$("foot-ai"),fp=$("foot-plan"),sel=$("langSel");
+ if(fq)fq.textContent=topicName("perguntas");if(fa)fa.textContent=t("aiPlan");if(fp)fp.textContent=topicName("plano");
+ if(sel)sel.value=LANG;document.documentElement.lang=LANG==="pt"?"pt-BR":LANG;
 }
+function init(){renderNav();go("inicio")}
 if(typeof document!=="undefined"&&document.getElementById&&document.getElementById("nav"))init();
-if(typeof module!=="undefined"&&module.exports)module.exports={Q,MODELOS,FRENTES,LINGUAGENS,FORMATOS,recomendar,montarPlano,gerarPropostasIA,responderAssistente,TOPICS};
+if(typeof module!=="undefined"&&module.exports)module.exports={IA_PROVEDORES,I18N,topicName,setLang,getLang:()=>LANG,iaTextoPuter,chamarPuter,iaSistema,iaProvedor,iaChave,iaModelo,iaSalvarChave,iaApagarChave,iaSetProvedor,Q,MODELOS,FRENTES,LINGUAGENS,FORMATOS,recomendar,montarPlano,gerarPropostasIA,responderAssistente,TOPICS,chamarIA,parsePropostasIA,contextoCAT,iaEsperaRestante,state,store};
 
 </script>
 </body>
