@@ -433,8 +433,7 @@ function render(){
   const di=Math.max(0,Math.min(DISCURSIVAS.length-1,state.di||0)),d=DISCURSIVAS[di],faltam=discFaltandoObrigatorias(),ultima=di===DISCURSIVAS.length-1;
   $("sec-perguntas").innerHTML='<div class="card"><div class="row" style="margin:0 0 10px"><span class="mut small">Discursiva '+(di+1)+' de '+DISCURSIVAS.length+' · '+discPreenchidas()+' respondidas</span><span class="mut small">depois: '+Q.length+' de múltipla escolha</span></div><div class="progress"><i style="width:'+Math.round((di+1)/DISCURSIVAS.length*100)+'%"></i></div>'
   +'<p class="qtopic">Identificação do coletivo e do território</p><h3 class="qtitle">'+esc(d[1])+(d[2]?' <span class="req">* obrigatório</span>':' <span class="opc">(opcional)</span>')+'</h3>'
-  +'<div class="help"><b>O que se pede:</b> '+esc(d[3])+'<br>'+esc(d[4])+'<br>'+esc(d[5])+'<br>Uma pergunta por página. Salva ao digitar, neste aparelho, sem cadastro. Não escreva documento, senha nem dado sensível de ninguém.</div>'
-  +(d[2]&&!discVal(d[0])?'<div class="notice" style="margin-top:10px">Esta é obrigatória: é o essencial para plano e relatório precisos. Você pode pular e voltar, mas sem ela fica genérico.</div>':"")
+  +'<div class="help"><b>O que se pede:</b> '+esc(d[3])+'<br>'+esc(d[4])+'<br>'+esc(d[5])+'</div>'
   +'<div class="disc"><label for="disc-'+d[0]+'">Sua resposta, com suas palavras</label><textarea id="disc-'+d[0]+'" placeholder="'+esc(d[6])+'" oninput="salvarDisc(\''+d[0]+'\',this.value)">'+esc(discVal(d[0]))+'</textarea></div>'
   +'<p class="saved" id="saved-disc">'+(discVal(d[0])?"Salvo neste aparelho ✓ ":"")+discPreenchidas()+' de '+DISCURSIVAS.length+' respostas discursivas.'+(faltam.length?' Falta o essencial: '+esc(faltam.join("; ")):" Essencial preenchido ✓")+'</p>'
   +'<div class="row"><button class="btn ghost" onclick="navDisc(-1)"'+(di===0?' disabled style="opacity:.45"':"")+'>← Anterior</button>'
