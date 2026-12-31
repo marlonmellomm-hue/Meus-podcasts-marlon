@@ -10,23 +10,27 @@
 <meta property="og:image" content="foto-marlon-pb.jpg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:560px;margin:0 auto;padding:28px 18px 40px;text-align:center}
-.foto{width:196px;height:245px;border-radius:28px;object-fit:cover;object-position:center 18%;border:3px solid #39ff88;box-shadow:0 0 0 3px #000,0 0 24px rgba(57,255,136,.45),0 0 42px rgba(255,0,200,.25)}
-h1{font-size:34px;margin:16px 0 4px;letter-spacing:.01em}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{width:100%;max-width:520px;margin:0 auto;padding:32px 20px 44px;text-align:center}
+.foto{display:block;width:132px;height:165px;margin:0 auto;border-radius:24px;object-fit:cover;object-position:center 16%;border:3px solid #39ff88;box-shadow:0 0 0 3px #000,0 0 20px rgba(57,255,136,.4),0 0 36px rgba(255,0,200,.22)}
+h1{font-size:32px;line-height:1.12;margin:18px 0 6px;letter-spacing:.01em}
 h1 .m{color:#ff00c8}
-.cargo{color:#39ff88;font-weight:800;font-size:17px;margin:0}
-.local{color:#cfd8d2;margin:6px 0 0;font-size:15px}
-.bio{color:#e8ece9;line-height:1.55;font-size:16px;margin:18px 4px 6px}
-h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#ff00c8;margin:28px 0 10px;text-align:left}
-a.btn{display:block;text-decoration:none;color:#fff;background:#0a0f0c;border:2px solid #39ff88;border-radius:16px;padding:17px 18px;margin:0 0 12px;text-align:left;min-height:64px}
+.cargo{color:#39ff88;font-weight:800;font-size:16.5px;margin:0}
+.local{color:#cfd8d2;margin:5px 0 0;font-size:14.5px}
+.bio{color:#e8ece9;line-height:1.6;font-size:15.5px;max-width:440px;margin:16px auto 4px}
+section{margin-top:30px}
+h2{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#ff00c8;margin:0 0 12px;text-align:center}
+.cards{display:flex;flex-direction:column;gap:12px}
+a.btn{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:76px;text-decoration:none;color:#fff;background:#0a0f0c;border:2px solid #39ff88;border-radius:18px;padding:16px 20px;text-align:left}
 a.btn:active,a.btn:hover{background:#062b16}
-a.btn .t{display:block;font-size:19px;font-weight:800;line-height:1.25}
-a.btn .s{display:block;color:#b7d8c2;font-size:14.5px;line-height:1.4;margin-top:3px}
+a.btn .t{display:block;font-size:18px;font-weight:800;line-height:1.28}
+a.btn .s{display:block;color:#b7d8c2;font-size:14px;line-height:1.45;margin-top:4px}
 a.btn.destaque{background:#39ff88;color:#03140a}
 a.btn.destaque .s{color:#0a3d20}
 a.btn.magenta{border-color:#ff00c8}
-footer{color:#8a958e;font-size:13px;margin-top:30px;line-height:1.5}
+footer{color:#8a958e;font-size:13px;margin-top:34px;line-height:1.55;text-align:center}
+@media(max-width:380px){main{padding:26px 16px 38px}h1{font-size:29px}a.btn{padding:15px 17px}a.btn .t{font-size:17px}}
 </style>
 </head>
 <body>
@@ -37,7 +41,7 @@ footer{color:#8a958e;font-size:13px;margin-top:30px;line-height:1.5}
 <p class="local">Quilombo do Camorim · Jacarepaguá · Rio de Janeiro</p>
 <p class="bio">Gestão de projetos sociais e culturais, metodologia territorial e economia criativa a partir do território.</p>
 
-<h2>Portfólio</h2>
+<section><h2>Portfólio</h2><div class="cards">
 <a class="btn destaque" href="https://muse.ai/s/portfolio-marlon-melo-xbq7cxjadvo8n/_zetIhmWQioglsJQqwVw4Ue-yqaT6wRVrJRiUAXiBOU" target="_blank" rel="noopener">
 <span class="t">Portfólio Marlon Melo</span>
 <span class="s">Site completo: trajetória, projetos e método</span></a>
@@ -45,7 +49,8 @@ footer{color:#8a958e;font-size:13px;margin-top:30px;line-height:1.5}
 <span class="t">LinkedIn</span>
 <span class="s">Trajetória profissional e contato</span></a>
 
-<h2>Dossiês</h2>
+</div></section>
+<section><h2>Dossiês</h2><div class="cards">
 <a class="btn" href="dossie-hip-hop-dellas-favela-arte.pdf" target="_blank" rel="noopener">
 <span class="t">Dossiê Hip Hop Dellas / Favela Arte</span>
 <span class="s">Gestão de projetos e metodologia territorial</span></a>
@@ -56,15 +61,18 @@ footer{color:#8a958e;font-size:13px;margin-top:30px;line-height:1.5}
 <span class="t">Dossiê de provas — Marlon Melo</span>
 <span class="s">Formação e atuação comprovadas por documento</span></a>
 
-<h2>Aplicativo CAT</h2>
+</div></section>
+<section><h2>Aplicativo CAT</h2><div class="cards">
 <a class="btn magenta" href="../cat/" target="_blank" rel="noopener">
 <span class="t">Aplicativo CAT — Intervenção Certa</span>
 <span class="s">Cartografia afetiva territorial: escuta, memória e ativos culturais do território viram decisão e proposta financiável</span></a>
 
-<h2>Ouvir e conectar</h2>
+</div></section>
+<section><h2>Ouvir e conectar</h2><div class="cards">
 <a class="btn" href="https://marlonmellomm-hue.github.io/Meus-podcasts-marlon/" target="_blank" rel="noopener">
 <span class="t">Meus podcasts</span>
 <span class="s">Episódios em português e espanhol colombiano</span></a>
+</div></section>
 <footer>Marlon Melo · Quilombo do Camorim, Jacarepaguá, Rio de Janeiro</footer>
 </main>
 </body>
