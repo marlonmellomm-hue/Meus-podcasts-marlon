@@ -4,19 +4,36 @@
     "title": "Documento do BRICS explicado ponto a ponto — atualizado em 29/12",
     "lang": "pt",
     "version": "atualizado-29dez",
-    "audio": "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt",
     "cover": "capas/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.webp.b64.txt",
     "duration_sec": 3531,
-    "mb": 10.1
+    "mb": 10.1,
+    "audio_parts": [
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part00.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part01.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part02.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part03.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part04.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part05.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part06.txt",
+      "audio/documento-do-brics-explicado-ponto-a-ponto-atualizado-em-29-de-dezembro-2026-12-29.mp3.b64.txt.part07.txt"
+    ]
   },
   {
     "id": "episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29",
     "title": "El documento del BRICS explicado punto por punto en español colombiano — actualizado el 29/12",
     "lang": "es",
     "version": "atualizado-29dez",
-    "audio": "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt",
     "cover": "capas/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.webp.b64.txt",
     "duration_sec": 3215,
-    "mb": 9.2
+    "mb": 9.2,
+    "audio_parts": [
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part00.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part01.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part02.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part03.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part04.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part05.txt",
+      "audio/episodio-10-en-espanol-colombiano-el-documento-del-brics-explicado-punto-por-punto-actualizado-el-29-de-diciembre-2026-12-29.mp3.b64.txt.part06.txt"
+    ]
   }
 ]
